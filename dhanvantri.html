@@ -1,0 +1,3714 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dhanvantri — Siddha & Ayurvedic Plant Medicine</title>
+  <meta name="description" content="Dhanvantri — discover the medicinal benefits of plants according to Siddha and Ayurvedic traditions." />
+
+  <!-- Favicons: drop "favicon.svg" next to this HTML file -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="alternate icon" type="image/x-icon" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <meta name="theme-color" content="#2d5016" />
+  <meta name="msapplication-TileColor" content="#2d5016" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: linear-gradient(180deg, #f7f3e9 0%, #f0e9d8 100%);
+      --surface: rgba(255, 253, 247, 0.85);
+      --surface-2: rgba(255, 253, 247, 0.6);
+      --ink: #2b2418;
+      --ink-soft: #5b4f3b;
+      --muted: #8a7d65;
+      --green-deep: #2d5016;
+      --green: #4a7c2e;
+      --green-soft: #7ea862;
+      --turmeric: #d4a017;
+      --turmeric-soft: #f0c75e;
+      --earth: #8b5a2b;
+      --earth-soft: #c08753;
+      --saffron: #e85d04;
+      --cream: #fdf6e3;
+      --danger: #b8341c;
+      --success: #4a7c2e;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-md: 0 10px 30px rgba(74, 70, 50, 0.08);
+      --shadow-lg: 0 24px 60px rgba(74, 70, 50, 0.14);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: linear-gradient(180deg, #1a1f15 0%, #0f1410 100%);
+      --surface: rgba(34, 40, 28, 0.85);
+      --surface-2: rgba(34, 40, 28, 0.6);
+      --ink: #ede5d3;
+      --ink-soft: #c2b89d;
+      --muted: #908670;
+      --green-soft: #98c878;
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 0.4s ease, color 0.4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.04;
+      background-image:
+        radial-gradient(circle at 10% 20%, var(--green) 1px, transparent 1px),
+        radial-gradient(circle at 80% 60%, var(--green) 1px, transparent 1px),
+        radial-gradient(circle at 40% 80%, var(--green) 1px, transparent 1px);
+      background-size: 80px 80px, 100px 100px, 120px 120px;
+    }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      background: var(--surface);
+      border-bottom: 1px solid rgba(74, 124, 46, 0.12);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(45, 80, 22, 0.25);
+      background: linear-gradient(135deg, var(--green-deep), var(--green));
+      flex-shrink: 0;
+    }
+    .brand-mark object,
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-name {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-weight: 700; font-size: 22px;
+      color: var(--green-deep);
+      letter-spacing: 0.5px;
+    }
+    .brand-sub {
+      font-size: 11px; color: var(--muted);
+      margin-top: 2px; letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    [data-theme="dark"] .brand-name { color: var(--green-soft); }
+
+    .nav-links { display: flex; gap: 6px; align-items: center; }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      color: var(--ink-soft);
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .nav-link:hover { background: rgba(74, 124, 46, 0.08); color: var(--green-deep); }
+    .nav-link.active {
+      background: linear-gradient(135deg, var(--green-deep), var(--green));
+      color: white;
+      box-shadow: 0 4px 12px rgba(45, 80, 22, 0.2);
+    }
+    [data-theme="dark"] .nav-link:hover { color: var(--green-soft); }
+    [data-theme="dark"] .nav-link.active { color: #fff; }
+
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+
+    .icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid rgba(74, 124, 46, 0.15);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ink-soft);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(74, 124, 46, 0.1);
+      border-color: var(--green);
+      color: var(--green-deep);
+    }
+
+    .upload-plant-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--green-deep), var(--green));
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 16px rgba(45, 80, 22, 0.22);
+      transition: transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .upload-plant-btn.visible { display: inline-flex; }
+    .upload-plant-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(45, 80, 22, 0.32);
+    }
+    .upload-plant-btn:active { transform: translateY(0); }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 40px;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      width: 100%;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: viewFade 0.4s ease-out; }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero { text-align: center; padding: 48px 16px 36px; position: relative; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 160, 23, 0.12);
+      color: var(--earth);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(212, 160, 23, 0.25);
+    }
+
+    .hero h1 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: clamp(36px, 6vw, 60px);
+      font-weight: 700;
+      color: var(--green-deep);
+      margin: 18px 0 12px;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+    [data-theme="dark"] .hero h1 { color: var(--green-soft); }
+
+    .hero .sanskrit {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: clamp(18px, 2.5vw, 24px);
+      color: var(--earth);
+      font-style: italic;
+      margin-bottom: 18px;
+      opacity: 0.85;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .search-box {
+      max-width: 600px;
+      margin: 0 auto 18px;
+      position: relative;
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(74, 124, 46, 0.12);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .search-box:focus-within {
+      box-shadow: 0 14px 40px rgba(45, 80, 22, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 14px 20px;
+      font-size: 16px;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-box button {
+      background: linear-gradient(135deg, var(--green-deep), var(--green));
+      color: white;
+      border: 0;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .search-box button:hover { transform: scale(1.08) rotate(-5deg); }
+
+    .search-hint { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+    .quick-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .quick-tag {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid rgba(74, 124, 46, 0.18);
+      color: var(--ink-soft);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .quick-tag:hover {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin: 56px 0 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--green-deep);
+      letter-spacing: -0.3px;
+    }
+    [data-theme="dark"] .section-head h2 { color: var(--green-soft); }
+    .section-head p { color: var(--muted); font-size: 14px; }
+    .section-head a {
+      color: var(--green-deep);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .section-head a:hover { color: var(--green); text-decoration: underline; }
+
+    .plant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .plant-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid rgba(74, 124, 46, 0.08);
+    }
+    .plant-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .plant-thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #7ea862, #4a7c2e);
+    }
+
+    .plant-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .plant-card:hover .plant-thumb img { transform: scale(1.06); }
+
+    .plant-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, 0.05));
+      pointer-events: none;
+    }
+
+    .plant-body { padding: 18px; }
+    .plant-name {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--green-deep);
+      margin-bottom: 4px;
+    }
+    [data-theme="dark"] .plant-name { color: var(--green-soft); }
+    .plant-bot { font-style: italic; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .plant-use { font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 12px; min-height: 42px; }
+
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .pill.siddha { background: rgba(232, 93, 4, 0.12); color: var(--saffron); }
+    .pill.ayur { background: rgba(74, 124, 46, 0.12); color: var(--green-deep); }
+    .pill.both { background: rgba(212, 160, 23, 0.15); color: var(--earth); }
+    .pill.user-added { background: rgba(74, 124, 46, 0.18); color: var(--green-deep); border: 1px dashed var(--green); }
+    [data-theme="dark"] .pill.ayur { color: var(--green-soft); }
+    [data-theme="dark"] .pill.siddha { color: #ffb38a; }
+    [data-theme="dark"] .pill.user-added { color: var(--green-soft); border-color: var(--green-soft); }
+
+    .plant-grid.featured .plant-thumb { height: 200px; font-size: 90px; }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 18px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+      border: 1px solid rgba(74, 124, 46, 0.08);
+    }
+    .toolbar label { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+    .toolbar select, .toolbar input {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(74, 124, 46, 0.18);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .toolbar select:focus, .toolbar input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(74, 124, 46, 0.15);
+    }
+    .toolbar .search-mini { flex: 1; min-width: 200px; position: relative; }
+    .toolbar .search-mini::before {
+      content: '🔍';
+      position: absolute;
+      left: 12px; top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    .toolbar .search-mini input { padding-left: 36px; width: 100%; }
+
+    .results-meta { margin-bottom: 18px; color: var(--muted); font-size: 14px; }
+
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .empty-state-icon { font-size: 64px; margin-bottom: 12px; opacity: 0.7; }
+    .empty-state h3 { color: var(--ink-soft); margin-bottom: 6px; font-size: 20px; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 0;
+      color: var(--green-deep);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      transition: background 0.2s;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .back-btn:hover { background: rgba(74, 124, 46, 0.1); }
+    [data-theme="dark"] .back-btn { color: var(--green-soft); }
+
+    .edit-plant-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(212, 160, 23, 0.12);
+      border: 1px solid rgba(212, 160, 23, 0.35);
+      color: var(--earth);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: 12px;
+      transition: all 0.2s;
+    }
+    .edit-plant-btn:hover {
+      background: var(--turmeric);
+      color: white;
+      border-color: var(--turmeric);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(212, 160, 23, 0.25);
+    }
+    [data-theme="dark"] .edit-plant-btn { color: var(--turmeric-soft); }
+    [data-theme="dark"] .edit-plant-btn:hover { color: white; }
+
+    .profile-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 32px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      border: 1px solid rgba(74, 124, 46, 0.08);
+    }
+
+    .profile-img {
+      height: 320px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--green-soft), var(--turmeric-soft));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 140px;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      position: relative;
+    }
+    .profile-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .profile-info h1 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: 38px;
+      color: var(--green-deep);
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+    [data-theme="dark"] .profile-info h1 { color: var(--green-soft); }
+    .profile-bot { font-style: italic; color: var(--earth); font-size: 18px; margin-bottom: 14px; }
+
+    .name-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 16px 0 20px;
+      padding: 16px;
+      background: rgba(74, 124, 46, 0.05);
+      border-radius: var(--radius-md);
+    }
+    .name-list div { display: flex; gap: 10px; align-items: baseline; font-size: 14px; }
+    .name-list .label { font-weight: 700; color: var(--ink-soft); min-width: 100px; }
+    .name-list .val { color: var(--ink); word-break: break-word; }
+    .name-list .val.sanskrit-text {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: 16px;
+      color: var(--earth);
+    }
+
+    .profile-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+
+    .info-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(74, 124, 46, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .ailment-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .ailment-pill {
+      background: rgba(232, 93, 4, 0.1);
+      color: var(--saffron);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+    [data-theme="dark"] .ailment-pill { background: rgba(232, 93, 4, 0.18); color: #ffb38a; }
+
+    .tradition-section {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(74, 124, 46, 0.08);
+      margin-bottom: 18px;
+    }
+    .tradition-section h3 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: 24px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tradition-section.siddha h3 { color: var(--saffron); }
+    .tradition-section.ayur h3 { color: var(--green-deep); }
+    [data-theme="dark"] .tradition-section.ayur h3 { color: var(--green-soft); }
+    .tradition-section .badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.06);
+      font-family: inherit;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .uses-list { list-style: none; padding: 0; margin: 0 0 16px; }
+    .uses-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 8px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .uses-list li::before {
+      content: '🌿';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 13px;
+    }
+
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    .prop-cell {
+      padding: 10px 14px;
+      background: rgba(74, 124, 46, 0.06);
+      border-radius: 12px;
+      border: 1px solid rgba(74, 124, 46, 0.12);
+    }
+    [data-theme="dark"] .prop-cell {
+      background: rgba(74, 124, 46, 0.12);
+      border-color: rgba(74, 124, 46, 0.25);
+    }
+    .prop-cell .pk { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+    .prop-cell .pv { font-size: 14px; color: var(--ink); margin-top: 2px; font-weight: 600; }
+
+    .dosha-block { margin: 10px 0 16px; }
+    .dosha-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+    .dosha-row .dh-name { font-weight: 700; color: var(--ink-soft); min-width: 70px; text-transform: capitalize; }
+    .dosha-row .dh-bar { flex: 1; height: 10px; background: rgba(0, 0, 0, 0.06); border-radius: 999px; overflow: hidden; position: relative; }
+    [data-theme="dark"] .dosha-row .dh-bar { background: rgba(255, 255, 255, 0.08); }
+    .dosha-row .dh-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+    .dh-fill.neg { background: linear-gradient(90deg, var(--green), var(--green-deep)); }
+    .dh-fill.pos { background: linear-gradient(90deg, var(--saffron), var(--earth)); }
+    .dh-fill.zero { background: rgba(0, 0, 0, 0.12); width: 6px !important; }
+    [data-theme="dark"] .dh-fill.zero { background: rgba(255, 255, 255, 0.18); }
+    .dosha-row .dh-val { min-width: 50px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+    .prep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    @media (max-width: 720px) { .prep-grid { grid-template-columns: 1fr; } }
+    .prep-card {
+      padding: 16px 18px;
+      background: rgba(212, 160, 23, 0.07);
+      border: 1px solid rgba(212, 160, 23, 0.18);
+      border-radius: 14px;
+    }
+    [data-theme="dark"] .prep-card { background: rgba(212, 160, 23, 0.1); border-color: rgba(212, 160, 23, 0.25); }
+    .prep-card h4 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: 16px;
+      color: var(--earth);
+      margin-bottom: 6px;
+    }
+    .prep-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.6; margin: 0; }
+
+    .pending-note {
+      background: linear-gradient(135deg, rgba(212, 160, 23, 0.1), rgba(74, 124, 46, 0.06));
+      border: 1px dashed rgba(74, 124, 46, 0.3);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+    .pending-note strong { color: var(--green-deep); }
+    [data-theme="dark"] .pending-note strong { color: var(--green-soft); }
+
+    .image-gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 8px;
+      height: 320px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .image-gallery .gallery-main {
+      grid-row: 1 / span 2;
+      background: linear-gradient(135deg, var(--green-soft), var(--turmeric-soft));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 140px;
+      overflow: hidden;
+      position: relative;
+    }
+    .image-gallery .gallery-thumb {
+      background: linear-gradient(135deg, #7ea862, #d4a017);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      overflow: hidden;
+      position: relative;
+    }
+    .image-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      cursor: pointer;
+    }
+    .image-gallery img:hover { transform: scale(1.06); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; animation: viewFade 0.3s ease; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 92vh;
+      border-radius: 14px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 0;
+      color: white;
+      font-size: 24px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .lightbox-close:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .about-hero { text-align: center; padding: 40px 20px 24px; }
+    .about-hero h1 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: clamp(32px, 5vw, 48px);
+      color: var(--green-deep);
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .about-hero h1 { color: var(--green-soft); }
+    .about-hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--ink-soft);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 40px;
+    }
+    .tradition-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(74, 124, 46, 0.08);
+    }
+    .tradition-card h3 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: 26px;
+      color: var(--saffron);
+      margin-bottom: 12px;
+    }
+    .tradition-card.ayur h3 { color: var(--green-deep); }
+    [data-theme="dark"] .tradition-card.ayur h3 { color: var(--green-soft); }
+    .tradition-card p { color: var(--ink-soft); line-height: 1.7; margin-bottom: 12px; }
+    .tradition-card .name-tamil,
+    .tradition-card .name-sans {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: 18px;
+      font-style: italic;
+      opacity: 0.85;
+    }
+
+    .name-meaning {
+      background: linear-gradient(135deg, rgba(212, 160, 23, 0.08), rgba(74, 124, 46, 0.06));
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      margin-top: 32px;
+      text-align: center;
+      border: 1px solid rgba(74, 124, 46, 0.12);
+    }
+    .name-meaning h3 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      color: var(--green-deep);
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .name-meaning h3 { color: var(--green-soft); }
+    .name-meaning p { color: var(--ink-soft); line-height: 1.7; max-width: 700px; margin: 0 auto; }
+
+    .disclaimer-page {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(74, 124, 46, 0.08);
+    }
+    .disclaimer-page h1 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      color: var(--green-deep);
+      margin-bottom: 18px;
+      font-size: 36px;
+    }
+    [data-theme="dark"] .disclaimer-page h1 { color: var(--green-soft); }
+    .disclaimer-page h2 { color: var(--earth); margin: 24px 0 10px; font-size: 20px; }
+    .disclaimer-page p, .disclaimer-page li { color: var(--ink-soft); line-height: 1.7; margin-bottom: 10px; }
+    .disclaimer-page ul { padding-left: 20px; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 8, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: viewFade 0.3s ease-out;
+    }
+    .xbtn {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      border: 0;
+      background: transparent;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--ink-soft);
+      transition: transform 0.2s;
+      width: 32px; height: 32px;
+      border-radius: 8px;
+    }
+    .xbtn:hover { transform: rotate(90deg); color: var(--green-deep); }
+
+    .login-modal-card {
+      max-width: 420px;
+      width: 100%;
+      padding: 36px 32px;
+    }
+    .login-modal-card h2 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      color: var(--green-deep);
+      font-size: 28px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    [data-theme="dark"] .login-modal-card h2 { color: var(--green-soft); }
+    .login-modal-card .sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(74, 124, 46, 0.18);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(74, 124, 46, 0.15);
+    }
+    .field textarea { resize: vertical; min-height: 84px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    .field .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--green-deep), var(--green));
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 20px rgba(45, 80, 22, 0.18);
+      position: relative;
+      min-height: 48px;
+    }
+    .login-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(45, 80, 22, 0.25); }
+    .login-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+    .login-btn .btn-text { transition: opacity 0.2s; }
+    .login-btn.loading .btn-text { opacity: 0; }
+    .login-btn .spinner {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-btn.loading .spinner { display: flex; }
+    .spinner {
+      width: 20px; height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .login-error {
+      background: rgba(184, 52, 28, 0.1);
+      color: var(--danger);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+      border: 1px solid rgba(184, 52, 28, 0.25);
+    }
+    .login-error.visible { display: block; }
+
+    .login-hint {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .upload-plant-modal-card {
+      max-width: 580px;
+    }
+    .upload-plant-modal-card h2 {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      color: var(--green-deep);
+      font-size: 26px;
+      margin-bottom: 6px;
+      text-align: left;
+    }
+    [data-theme="dark"] .upload-plant-modal-card h2 { color: var(--green-soft); }
+    .upload-plant-modal-card .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .url-previews {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .url-preview {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(74, 124, 46, 0.18);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      padding: 4px;
+    }
+    .url-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .url-preview .bad { font-size: 20px; }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 6px;
+      background: rgba(74, 124, 46, 0.08);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--green-deep);
+      font-weight: 600;
+    }
+    [data-theme="dark"] .user-badge { color: var(--green-soft); }
+    .user-badge .avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-deep), var(--green));
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .user-badge button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    .user-badge button:hover { background: rgba(0, 0, 0, 0.05); color: var(--danger); }
+
+    .login-banner {
+      max-width: 1200px;
+      margin: 48px auto 0;
+      padding: 28px 24px;
+      background: linear-gradient(135deg, rgba(74, 124, 46, 0.1), rgba(212, 160, 23, 0.08));
+      border: 1px solid rgba(74, 124, 46, 0.2);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .login-banner .lb-text { flex: 1; min-width: 240px; }
+    .login-banner .lb-text strong {
+      font-family: "Tiro Devanagari Sanskrit", serif;
+      font-size: 20px;
+      color: var(--green-deep);
+      display: block;
+      margin-bottom: 4px;
+    }
+    [data-theme="dark"] .login-banner .lb-text strong { color: var(--green-soft); }
+    .login-banner .lb-text span { color: var(--ink-soft); font-size: 14px; }
+    .login-banner button {
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--green-deep), var(--green));
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(45, 80, 22, 0.18);
+      transition: transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .login-banner button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(45, 80, 22, 0.25); }
+    .login-banner .logged-in { color: var(--green-deep); font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    [data-theme="dark"] .login-banner .logged-in { color: var(--green-soft); }
+
+    footer {
+      max-width: 1200px;
+      margin: 32px auto 0;
+      padding: 28px 24px 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid rgba(74, 124, 46, 0.08);
+      position: relative;
+      z-index: 1;
+    }
+    footer .lotus { font-size: 22px; margin-bottom: 6px; opacity: 0.7; }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green-deep);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-lg);
+      z-index: 400;
+      animation: toastIn 0.3s ease-out;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.error { background: var(--danger); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    @media (max-width: 880px) {
+      .profile-hero { grid-template-columns: 1fr; padding: 20px; }
+      .profile-img { height: 240px; font-size: 110px; }
+      .image-gallery { grid-template-columns: 1fr 1fr; height: auto; }
+      .image-gallery .gallery-main { grid-row: 1; grid-column: 1 / span 2; height: 240px; font-size: 100px; }
+      .image-gallery .gallery-thumb { height: 140px; }
+      .profile-info h1 { font-size: 30px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 2px; }
+      .nav-link { padding: 6px 10px; font-size: 13px; }
+      .brand-sub { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      main { padding: 20px 16px 24px; }
+      .nav-inner { padding: 12px 16px; }
+      .hero { padding: 28px 8px 24px; }
+      .disclaimer-page { padding: 24px; }
+      .image-gallery { grid-template-columns: 1fr; }
+      .image-gallery .gallery-main { grid-column: 1; }
+      .login-banner { padding: 22px 18px; text-align: center; }
+      .login-banner .lb-text { text-align: center; }
+      .upload-plant-btn { padding: 8px 12px; font-size: 13px; }
+      .upload-plant-btn .btn-label-full { display: none; }
+      .upload-plant-btn .btn-label-short { display: inline; }
+    }
+    @media (min-width: 561px) {
+      .upload-plant-btn .btn-label-short { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <div class="brand" onclick="safeShowView('home')">
+        <div class="brand-mark">
+          <object type="image/svg+xml" data="./favicon.svg" aria-label="Dhanvantri logo">
+            🌿
+          </object>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Dhanvantri</div>
+          <div class="brand-sub">Siddha · Ayurveda</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="primary">
+        <button class="nav-link active" data-view="home" onclick="safeShowView('home')">Home</button>
+        <button class="nav-link" data-view="catalog" onclick="safeShowView('catalog')">Catalog</button>
+        <button class="nav-link" data-view="about" onclick="safeShowView('about')">About</button>
+        <button class="nav-link" data-view="disclaimer" onclick="safeShowView('disclaimer')">Disclaimer</button>
+      </nav>
+      <div class="nav-actions">
+        <button id="uploadPlantBtn" class="upload-plant-btn" onclick="safeOpenUploadPlantModal()" title="Add a new plant to the catalog">
+          <span>➕</span>
+          <span class="btn-label-full">Upload Plant</span>
+          <span class="btn-label-short">Upload</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+        <div id="navUserSlot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-badge">🌱 Ancient Wisdom · Modern Discovery</div>
+        <h1>Dhanvantri</h1>
+        <div class="sanskrit">धन्वन्तरिः — The Keeper of Healing Plants</div>
+        <p>Discover the medicinal benefits of plants through the lens of <strong>Siddha</strong> and <strong>Ayurvedic</strong> traditions. Search by name, browse the catalog, or upload a photo to identify a plant.</p>
+
+        <div class="search-box">
+          <input id="homeSearch" type="text" placeholder="Search by common, Tamil, or Sanskrit name…" />
+          <button onclick="safeDoHomeSearch()" aria-label="Search">🔍</button>
+        </div>
+        <div class="search-hint">Try: Tulsi, Neem, Turmeric, Coconut, Ashwagandha, Brahmi</div>
+
+        <div class="quick-tags">
+          <button class="quick-tag" onclick="safeQuickSearch('fever')">🤒 Fever</button>
+          <button class="quick-tag" onclick="safeQuickSearch('cough')">😷 Cough</button>
+          <button class="quick-tag" onclick="safeQuickSearch('digestion')">🍃 Digestion</button>
+          <button class="quick-tag" onclick="safeQuickSearch('skin')">🧴 Skin</button>
+          <button class="quick-tag" onclick="safeQuickSearch('stress')">🧘 Stress</button>
+          <button class="quick-tag" onclick="safeQuickSearch('immunity')">🛡️ Immunity</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Featured Plants</h2>
+          <p>A curated selection of revered medicinal plants</p>
+        </div>
+        <a onclick="safeShowView('catalog')">Browse all →</a>
+      </div>
+      <div id="featuredGrid" class="plant-grid featured"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>Browse by Tradition</h2>
+          <p>Explore plants honored in each ancient system</p>
+        </div>
+      </div>
+      <div class="plant-grid" id="traditionGrid"></div>
+    </section>
+
+    <section id="view-catalog" class="view">
+      <div class="hero" style="padding-bottom:8px">
+        <h1 style="font-size:42px">Plant Catalog</h1>
+        <p style="margin-top:8px">Browse, search, and filter our complete herbal library.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-mini">
+          <input id="catalogSearch" type="text" placeholder="Search plants…" />
+        </div>
+        <label for="filterTradition">Tradition</label>
+        <select id="filterTradition">
+          <option value="all">All</option>
+          <option value="siddha">Siddha</option>
+          <option value="ayurveda">Ayurveda</option>
+          <option value="both">Both</option>
+        </select>
+        <label for="filterAilment">Ailment</label>
+        <select id="filterAilment">
+          <option value="all">All</option>
+        </select>
+        <label for="sortBy">Sort</label>
+        <select id="sortBy">
+          <option value="alpha">A → Z</option>
+          <option value="alpha-desc">Z → A</option>
+        </select>
+      </div>
+
+      <div class="results-meta" id="resultsMeta">— plants</div>
+      <div id="catalogGrid" class="plant-grid"></div>
+    </section>
+
+    <section id="view-profile" class="view">
+      <button class="back-btn" onclick="safeGoBack()">← Back</button>
+      <div id="profileContent"></div>
+    </section>
+
+    <section id="view-about" class="view">
+      <div class="about-hero">
+        <div class="hero-badge">📜 Our Story</div>
+        <h1>About Dhanvantri</h1>
+        <p>A respectful digital companion to two of humanity's oldest systems of natural healing — <strong>Siddha</strong> and <strong>Ayurveda</strong>.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="tradition-card">
+          <h3>Ayurveda</h3>
+          <div class="name-sans">आयुर्वेदः</div>
+          <p style="margin-top:8px">Ayurveda, meaning "the science of life," is one of the world's oldest holistic healing systems, developed in India more than 3,000 years ago. It is built on the concept of balancing the three <em>doshas</em> — <strong>Vata</strong> (air/ether), <strong>Pitta</strong> (fire/water), and <strong>Kapha</strong> (earth/water) — through diet, lifestyle, and plant-based medicine.</p>
+          <p>Each plant in Ayurveda is described through its <em>Rasa</em> (taste), <em>Guna</em> (property), <em>Virya</em> (potency), and <em>Vipaka</em> (post-digestive effect), allowing practitioners to choose herbs with great precision.</p>
+        </div>
+        <div class="tradition-card ayur">
+          <h3>Siddha</h3>
+          <div class="name-tamil">சித்த மருத்துவம்</div>
+          <p style="margin-top:8px">Siddha medicine is one of the oldest traditional systems originating in Tamil Nadu, South India, attributed to the <em>Siddhars</em> — enlightened sages who mastered the arts of healing, alchemy, and spirituality. It is closely related to Ayurveda but places unique emphasis on minerals, metals, and the connection between the body, mind, and cosmic energy.</p>
+          <p>Siddha uses plants extensively for their cooling, detoxifying, and rejuvenating properties, and gives special attention to the subtle energies of herbs and their preparation methods.</p>
+        </div>
+      </div>
+
+      <div class="name-meaning">
+        <h3>Why "Dhanvantri"?</h3>
+        <p>Dhanvantri (धन्वन्तरि) is the divine physician in Hindu mythology — an incarnation of Lord Vishnu who emerged from the cosmic ocean carrying the <em>amrita</em>, the nectar of immortality, along with the knowledge of healing plants. The name symbolizes the union of herbal wisdom, healing, and compassion. By naming this app Dhanvantri, we honor that ancient tradition of plant-based healing.</p>
+      </div>
+    </section>
+
+    <section id="view-disclaimer" class="view">
+      <div class="disclaimer-page">
+        <h1>Medical Disclaimer</h1>
+        <p>The information provided on Dhanvantri is for <strong>educational and informational purposes only</strong>. It is rooted in the traditional systems of Siddha and Ayurvedic medicine and is not intended to be a substitute for professional medical advice, diagnosis, or treatment.</p>
+        <h2>1. Not Professional Medical Advice</h2>
+        <p>Always seek the advice of a qualified healthcare provider with any questions you may have regarding a medical condition, treatment, or medication. Never disregard professional medical advice or delay in seeking it because of something you have read on this website.</p>
+        <h2>2. Traditional Knowledge</h2>
+        <p>The uses described for each plant are based on centuries of traditional practice in Siddha and Ayurvedic systems. Modern scientific evidence for some uses may be limited, preliminary, or context-dependent. Effects can vary significantly between individuals.</p>
+        <h2>3. Safety & Allergies</h2>
+        <ul>
+          <li>Some plants may cause allergic reactions, interact with medications, or be unsafe during pregnancy and breastfeeding.</li>
+          <li>Dosage, preparation, and quality of herbs matter greatly. Improper use can be harmful.</li>
+          <li>Children, the elderly, and people with chronic conditions should consult a trained practitioner before using herbal remedies.</li>
+        </ul>
+        <h2>4. No Liability</h2>
+        <p>Dhanvantri, its creators, and contributors make no representations or warranties about the accuracy, completeness, or suitability of the information provided. You assume full responsibility for any actions taken based on the content of this site.</p>
+        <h2>5. Identification Accuracy</h2>
+        <p>Photo-based plant identification is provided as a <strong>best-effort suggestion only</strong>. Many plants have close look-alikes, some of which can be toxic. Never consume a plant based solely on app-based identification — always confirm with a qualified botanist or herbalist.</p>
+        <h2>6. Emergency</h2>
+        <p>If you suspect poisoning, an adverse reaction, or a medical emergency, contact your local emergency services or poison control center immediately.</p>
+        <p style="margin-top:24px;font-style:italic;color:var(--muted)">By using Dhanvantri, you acknowledge that you understand and accept the above disclaimer.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="login-banner" id="loginBanner">
+    <div class="lb-text">
+      <strong id="bannerTitle">Sign in to Dhanvantri</strong>
+      <span id="bannerSub">Sign in to contribute plant data and access contributor features.</span>
+    </div>
+    <div id="bannerAction">
+      <button onclick="safeOpenLoginModal()">🔐 Login</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="lotus">🪷</div>
+    <div><strong>Dhanvantri</strong> — Honoring the ancient wisdom of Siddha &amp; Ayurveda</div>
+    <div style="margin-top:6px">© <span id="year"></span> Dhanvantri · Educational use only</div>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal" aria-modal="true" role="dialog">
+    <div class="modal-card login-modal-card">
+      <button class="xbtn" onclick="safeCloseLoginModal()">×</button>
+      <h2>Welcome Back</h2>
+      <div class="sub">Sign in with your Dhanvantri account</div>
+      <div id="loginError" class="login-error"></div>
+      <form id="loginForm" onsubmit="safeHandleLogin(event)">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password" required minlength="6" />
+        </div>
+        <button type="submit" id="loginSubmit" class="login-btn">
+          <span class="btn-text">Sign In</span>
+          <span class="spinner"></span>
+        </button>
+      </form>
+      <div class="login-hint">
+        🔒 Authorized contributors only · Contact admin for an account
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD PLANT MODAL -->
+  <div id="uploadPlantModal" class="modal" aria-modal="true" role="dialog">
+    <div class="modal-card upload-plant-modal-card">
+      <button class="xbtn" onclick="safeCloseUploadPlantModal()">×</button>
+      <h2>➕ Upload a New Plant</h2>
+      <div class="sub">Add a plant to the Dhanvantri catalog. Saved plants will appear instantly.</div>
+
+      <div id="uploadPlantError" class="login-error"></div>
+
+      <form id="uploadPlantForm" onsubmit="safeSubmitNewPlant(event)">
+        <div class="field">
+          <label for="np-name">Plant Name <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="np-name" placeholder="e.g., Hibiscus" required />
+        </div>
+
+        <div class="field">
+          <label for="np-tradition">Tradition <span style="color:var(--danger)">*</span></label>
+          <select id="np-tradition" required>
+            <option value="both" selected>Both Siddha &amp; Ayurveda</option>
+            <option value="siddha">Siddha only (சித்த மருத்துவம்)</option>
+            <option value="ayurveda">Ayurveda only (आयुर्वेद)</option>
+          </select>
+          <div class="hint">Choose which tradition(s) describe this plant's medicinal use.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="np-tamil">Tamil Name</label>
+            <input type="text" id="np-tamil" placeholder="e.g., செம்பருத்தி" />
+          </div>
+          <div class="field">
+            <label for="np-sanskrit">Sanskrit Name</label>
+            <input type="text" id="np-sanskrit" placeholder="e.g., जपा" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="np-botanical">Botanical (Latin)</label>
+            <input type="text" id="np-botanical" placeholder="e.g., Hibiscus rosa-sinensis" />
+          </div>
+          <div class="field">
+            <label for="np-family">Family</label>
+            <input type="text" id="np-family" placeholder="e.g., Malvaceae" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="np-parts">Parts Used</label>
+          <input type="text" id="np-parts" placeholder="e.g., Flower, Leaves, Root" />
+          <div class="hint">Separate multiple parts with commas</div>
+        </div>
+
+        <div class="field">
+          <label for="np-images">Image URLs</label>
+          <textarea id="np-images" placeholder="https://res.cloudinary.com/.../plant_image01.jpg&#10;https://res.cloudinary.com/.../plant_image02.jpg&#10;https://res.cloudinary.com/.../plant_image03.jpg"></textarea>
+          <div class="hint">Paste one URL per line (up to 3). First URL becomes the main image.</div>
+          <div id="np-image-previews" class="url-previews"></div>
+        </div>
+
+        <button type="submit" id="uploadPlantSubmit" class="login-btn" style="margin-top:8px">
+          <span class="btn-text">💾 Save to Database</span>
+          <span class="spinner"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT PLANT MODAL -->
+  <div id="editPlantModal" class="modal" aria-modal="true" role="dialog">
+    <div class="modal-card upload-plant-modal-card">
+      <button class="xbtn" onclick="safeCloseEditPlantModal()">×</button>
+      <h2>✏️ Edit / Rename Plant</h2>
+      <div class="sub">Update this plant's details. Changes save instantly to the catalog.</div>
+
+      <div id="editPlantError" class="login-error"></div>
+
+      <form id="editPlantForm" onsubmit="safeSubmitEditPlant(event)">
+        <input type="hidden" id="ep-docid" />
+
+        <div class="field">
+          <label for="ep-name">Plant Name <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="ep-name" placeholder="e.g., Hibiscus" required />
+        </div>
+
+        <div class="field">
+          <label for="ep-tradition">Tradition <span style="color:var(--danger)">*</span></label>
+          <select id="ep-tradition" required>
+            <option value="both">Both Siddha &amp; Ayurveda</option>
+            <option value="siddha">Siddha only (சித்த மருத்துவம்)</option>
+            <option value="ayurveda">Ayurveda only (आयुर्वेद)</option>
+          </select>
+          <div class="hint">Change the tradition this plant belongs to.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="ep-tamil">Tamil Name</label>
+            <input type="text" id="ep-tamil" placeholder="e.g., செம்பருத்தி" />
+          </div>
+          <div class="field">
+            <label for="ep-sanskrit">Sanskrit Name</label>
+            <input type="text" id="ep-sanskrit" placeholder="e.g., जपा" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="ep-botanical">Botanical (Latin)</label>
+            <input type="text" id="ep-botanical" placeholder="e.g., Hibiscus rosa-sinensis" />
+          </div>
+          <div class="field">
+            <label for="ep-family">Family</label>
+            <input type="text" id="ep-family" placeholder="e.g., Malvaceae" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ep-parts">Parts Used</label>
+          <input type="text" id="ep-parts" placeholder="e.g., Flower, Leaves, Root" />
+          <div class="hint">Separate multiple parts with commas</div>
+        </div>
+
+        <div class="field">
+          <label for="ep-images">Image URLs</label>
+          <textarea id="ep-images" placeholder="https://res.cloudinary.com/.../plant_image01.jpg&#10;https://res.cloudinary.com/.../plant_image02.jpg"></textarea>
+          <div class="hint">Paste one URL per line (up to 3). First URL becomes the main image.</div>
+          <div id="ep-image-previews" class="url-previews"></div>
+        </div>
+
+        <button type="submit" id="editPlantSubmit" class="login-btn" style="margin-top:8px">
+          <span class="btn-text">💾 Save Changes</span>
+          <span class="spinner"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="safeCloseLightbox()">
+    <button class="lightbox-close" onclick="safeCloseLightbox()">×</button>
+    <img id="lightboxImg" src="" alt="Plant image" />
+  </div>
+
+  <div id="toastHost"></div>
+
+  <!--
+    ====================================================================
+    IMPORTANT: All inline onclick handlers call `safeFoo()` wrappers.
+    Those wrappers either run `foo()` if it has loaded, or queue the call
+    until the ES-module script finishes. This prevents the
+    "ReferenceError: foo is not defined" error you were seeing when the
+    inline handler fired before the module finished parsing.
+    ====================================================================
+  -->
+  <script>
+    window.__pendingCalls = [];
+    function whenReady(fnName, args){
+      if (typeof window[fnName] === 'function') {
+        window[fnName](...args);
+      } else {
+        window.__pendingCalls.push({ fnName, args });
+      }
+    }
+    function safeShowView(v){ whenReady('showView', [v]); }
+    function safeGoBack(){ whenReady('goBack', []); }
+    function safeOpenLoginModal(){ whenReady('openLoginModal', []); }
+    function safeCloseLoginModal(){ whenReady('closeLoginModal', []); }
+    function safeHandleLogin(e){ whenReady('handleLogin', [e]); }
+    function safeOpenUploadPlantModal(){ whenReady('openUploadPlantModal', []); }
+    function safeCloseUploadPlantModal(){ whenReady('closeUploadPlantModal', []); }
+    function safeSubmitNewPlant(e){ whenReady('submitNewPlant', [e]); }
+    function safeOpenEditPlantModal(id){ whenReady('openEditPlantModal', [id]); }
+    function safeCloseEditPlantModal(){ whenReady('closeEditPlantModal', []); }
+    function safeSubmitEditPlant(e){ whenReady('submitEditPlant', [e]); }
+    function safeCloseLightbox(){ whenReady('closeLightbox', []); }
+    function safeDoHomeSearch(){ whenReady('doHomeSearch', []); }
+    function safeQuickSearch(t){ whenReady('quickSearch', [t]); }
+    function safeHandleLogout(){ whenReady('handleLogout', []); }
+
+    function flushPendingCalls(){
+      const pending = window.__pendingCalls;
+      window.__pendingCalls = [];
+      pending.forEach(({ fnName, args }) => {
+        if (typeof window[fnName] === 'function') {
+          try { window[fnName](...args); } catch (err) { console.warn('Pending call failed:', fnName, err); }
+        }
+      });
+    }
+    window.addEventListener('app-ready', flushPendingCalls);
+  </script>
+
+  <script type="module">
+    // Tell the safe-wrapper script that the module is ready as soon as it
+    // finishes its top-level work. Any onclick handlers queued before then
+    // will be flushed automatically.
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      doc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyA1wtfsm0cLclpfH01OLKRkbyNO5teLD7Y",
+  authDomain: "dhanvantri-b5edf.firebaseapp.com",
+  databaseURL: "https://dhanvantri-b5edf-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "dhanvantri-b5edf",
+  storageBucket: "dhanvantri-b5edf.firebasestorage.app",
+  messagingSenderId: "48389705176",
+  appId: "1:48389705176:web:eca3e670ae73a56cd376ad",
+  measurementId: "G-JRWL2Y5DBK"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let userPlants = [];
+    let plantsUnsub = null;
+    let currentProfileId = null;
+
+    const ALLOWED_TRADITIONS = ['siddha', 'ayurveda', 'both'];
+    function normalizeTradition(val){
+      const v = (val || '').toString().toLowerCase().trim();
+      return ALLOWED_TRADITIONS.includes(v) ? v : 'both';
+    }
+
+    /* ==========================
+       STATIC SEED DATA — PLANTS
+       ========================== */
+    const PLANTS = [
+     {
+        id: 'turmeric',
+        name: 'Turmeric', tamil: 'மஞ்சள்', sanskrit: 'हरिद्रा',
+        botanical: 'Curcuma longa', family: 'Zingiberaceae', emoji: '🟡',
+        gradient: 'linear-gradient(135deg, #e8a33d, #a85e10)',
+        tradition: 'both',
+        ailments: ['immunity', 'skin', 'digestion', 'inflammation'],
+        shortUse: 'Anti-inflammatory, antiseptic, supports skin and immunity.',
+        parts: ['Rhizome', 'Powder', 'Oil'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Curcuma%20longa%20roots.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Curcuma%20longa-1-yercaud-salem-India.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Turmeric-Circuma%20Longa-Erode.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Manjal (turmeric) paste applied to wounds and skin infections for its antiseptic action.',
+            'Mixed with milk (manjal paal) taken to boost immunity and ease throat irritation.',
+            'Used in Siddha formulations for joint pain and inflammation (vatha noi).',
+            'Applied as a paste before weddings and rituals for skin brightening.'
+          ],
+          prep: [
+            { name: 'Manjal Paal (Turmeric Milk)', desc: 'Simmer a pinch of turmeric powder in warm milk and drink at night to support immunity and sleep.' },
+            { name: 'Turmeric Paste', desc: 'Mix turmeric powder with a little water or sesame oil and apply to minor cuts, insect bites, or skin blemishes.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Haridra is considered a key herb for balancing all three doshas, especially Kapha.',
+            'Used to purify blood (rakta shodhana) and support healthy skin.',
+            'Applied topically for wounds, and taken internally for digestive and joint health.',
+            'Included in many classical formulations such as Haridrakhand for skin conditions.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Katu (pungent)', Guna: 'Ruksha (dry), Laghu (light)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: -10, pitta: -10, kapha: -30 },
+          prep: [
+            { name: 'Haldi Doodh (Turmeric Milk)', desc: 'Warm a cup of milk with a pinch of turmeric and black pepper; drink before bed to support immunity and recovery.' },
+            { name: 'Turmeric-Neem Paste', desc: 'Combine turmeric and neem powder with water for a paste to apply on acne or minor skin irritation.' }
+          ]
+        }
+      },
+      {
+        id: 'neem',
+        name: 'Neem', tamil: 'வேம்பு', sanskrit: 'निम्ब',
+        botanical: 'Azadirachta indica', family: 'Meliaceae', emoji: '🌿',
+        gradient: 'linear-gradient(135deg, #4a7c3a, #7fa650)',
+        tradition: 'both',
+        ailments: ['skin', 'immunity', 'digestion', 'dental'],
+        shortUse: 'Bitter, purifying herb for skin, blood, and immune health.',
+        parts: ['Leaves', 'Bark', 'Oil', 'Twigs'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Azadirachta%20indica%20-%20Neem%20at%20Tenkasi%202014%20(1).jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Neem%20Tree%20(Azadirachta%20indica)%201.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Ripe%20fruits%20of%20Neem%20(Azadirachta%20indica).JPG'
+        ],
+        siddha: {
+          uses: [
+            'Vembu ilai (neem leaves) boiled and used as a wash for skin infections and itching.',
+            'Neem twigs (pallu) traditionally used to clean teeth and gums.',
+            'Neem leaf juice given in small amounts to purify blood and support immunity.',
+            'Neem oil applied to hair and scalp to control dandruff and lice.'
+          ],
+          prep: [
+            { name: 'Vembu Kudineer (Neem Decoction)', desc: 'Boil a handful of neem leaves in water, reduce by half, cool, and take in small sips to cool the body during fevers.' },
+            { name: 'Neem Bath Water', desc: 'Boil neem leaves in bathing water to soothe skin irritation and itching.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Nimba is classified as a bitter (tikta) herb that pacifies Pitta and Kapha.',
+            'Used for skin disorders, blood purification, and as a natural antiseptic.',
+            'Neem leaf paste applied to wounds, acne, and fungal skin conditions.',
+            'Neem oil used in hair care to support a healthy scalp.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Kashaya (astringent)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Sheeta (cool)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 10, pitta: -30, kapha: -20 },
+          prep: [
+            { name: 'Neem Leaf Decoction', desc: 'Boil fresh neem leaves in water, strain, and take a small amount daily to support skin and blood health.' },
+            { name: 'Neem Oil Scalp Massage', desc: 'Massage diluted neem oil into the scalp once a week to reduce dandruff and support hair health.' }
+          ]
+        }
+      },
+      {
+        id: 'tulsi',
+        name: 'Holy Basil (Tulsi)', tamil: 'துளசி', sanskrit: 'तुलसी',
+        botanical: 'Ocimum tenuiflorum', family: 'Lamiaceae', emoji: '🌱',
+        gradient: 'linear-gradient(135deg, #3f6b3f, #6f9c5f)',
+        tradition: 'both',
+        ailments: ['respiratory', 'immunity', 'stress', 'digestion'],
+        shortUse: 'Sacred herb for respiratory health, immunity, and stress relief.',
+        parts: ['Leaves', 'Seeds', 'Whole plant'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Ocimum%20tenuiflorum.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Holy%20basil%20(Ocimum%20tenuiflorum)%20Tulsi.%20%E0%B4%95%E0%B5%83%E0%B4%B7%E0%B5%8D%E0%B4%A3%E0%B4%A4%E0%B5%81%E0%B4%B3%E0%B4%B8%E0%B4%BF.%20(38266798984).jpg'
+        ],
+        siddha: {
+          uses: [
+            'Tulasi ilai (leaves) chewed or brewed for cough, cold, and throat irritation.',
+            'Used in kudineer (herbal decoctions) to reduce fever and support respiration.',
+            'Tulsi juice mixed with honey given for children\'s coughs and colds.',
+            'Grown near homes and considered spiritually and medicinally protective.'
+          ],
+          prep: [
+            { name: 'Tulasi Kudineer', desc: 'Boil tulsi leaves with a little ginger and pepper in water; strain and sip warm for cough and cold relief.' },
+            { name: 'Tulasi-Honey Mix', desc: 'Crush a few tulsi leaves, mix with a teaspoon of honey, and take to soothe a sore throat.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Tulsi is considered an adaptogen that helps the body manage stress.',
+            'Widely used for respiratory conditions like cough, cold, and asthma-like symptoms.',
+            'Supports digestion and is used in daily herbal teas for general wellness.',
+            'Regarded in Ayurveda as sattvic, promoting mental clarity and calm.'
+          ],
+          properties: { Rasa: 'Katu (pungent), Tikta (bitter)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: -10, pitta: 10, kapha: -30 },
+          prep: [
+            { name: 'Tulsi Kadha (Tea)', desc: 'Simmer tulsi leaves with ginger and a clove in water for 5-10 minutes; strain and drink warm for colds and immunity.' },
+            { name: 'Tulsi Chewing', desc: 'Chew 4-5 fresh tulsi leaves in the morning on an empty stomach to support immunity and digestion.' }
+          ]
+        }
+      },
+      {
+        id: 'ashwagandha',
+        name: 'Ashwagandha', tamil: 'அமுக்கரா', sanskrit: 'अश्वगन्धा',
+        botanical: 'Withania somnifera', family: 'Solanaceae', emoji: '🌰',
+        gradient: 'linear-gradient(135deg, #6b4a3a, #a37a55)',
+        tradition: 'ayurveda',
+        ailments: ['stress', 'immunity', 'energy', 'sleep'],
+        shortUse: 'Adaptogenic root for stress, strength, and restorative sleep.',
+        parts: ['Root', 'Powder', 'Leaves'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Ashwagandha%20(Withania%20somnifera).jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Withania%20somnifera%20(L.)%20Dunal%20(21776964472).jpg'
+        ],
+        siddha: {
+          uses: [
+            'Known locally as amukkara kizhangu; root used as a general tonic for strength.',
+            'Used in Siddha formulations to support recovery after illness.',
+            'Traditionally given to support stamina and vitality in older adults.'
+          ],
+          prep: [
+            { name: 'Amukkara Powder in Milk', desc: 'Mix a small amount of amukkara root powder into warm milk and take at night as a restorative tonic.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Classified as a Rasayana (rejuvenative) herb that supports strength (bala) and vitality.',
+            'Traditionally used to help the body adapt to stress and support restful sleep.',
+            'Root powder used to support energy levels and muscle strength.',
+            'Used in classical formulations for nervous system support.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Katu (pungent), Kashaya (astringent)', Guna: 'Laghu (light), Snigdha (oily)', Virya: 'Ushna (hot)', Vipaka: 'Madhura (sweet)' },
+          dosha: { vata: -30, pitta: 10, kapha: -10 },
+          prep: [
+            { name: 'Ashwagandha Milk Tonic', desc: 'Stir half a teaspoon of ashwagandha root powder into warm milk with a little jaggery; drink at night to support stress relief and sleep.' }
+          ]
+        }
+      },
+      {
+        id: 'ginger',
+        name: 'Ginger', tamil: 'இஞ்சி', sanskrit: 'आर्द्रक',
+        botanical: 'Zingiber officinale', family: 'Zingiberaceae', emoji: '🫚',
+        gradient: 'linear-gradient(135deg, #c98a3e, #8a5a26)',
+        tradition: 'both',
+        ailments: ['digestion', 'respiratory', 'nausea', 'inflammation'],
+        shortUse: 'Warming digestive aid, eases nausea, cold, and cough.',
+        parts: ['Rhizome', 'Juice', 'Dried powder'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Ginger%20(Zingiber%20officinale).jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Zingiber%20officinale.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Zingiber%20officinale%20001.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Inji (fresh ginger) chewed or juiced to stimulate digestion before meals.',
+            'Used in kudineer with pepper and tulsi for cough and cold.',
+            'Dried ginger (chukku) used in chukku kaapi, a traditional warming drink.',
+            'Ginger-honey mix used to relieve sore throat and nausea.'
+          ],
+          prep: [
+            { name: 'Chukku Kaapi (Dry Ginger Coffee)', desc: 'Boil dried ginger powder with water, add a little jaggery, and drink warm to relieve cold, cough, and indigestion.' },
+            { name: 'Inji-Honey Mix', desc: 'Mix fresh ginger juice with honey and take before meals to stimulate digestion.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Ardraka (fresh ginger) is called "vishwabhesaj" — the universal medicine — in Ayurveda.',
+            'Used to kindle digestive fire (agni) and relieve bloating and nausea.',
+            'Dried ginger (shunthi) used in formulations for joint pain and respiratory congestion.',
+            'Commonly taken before meals to improve appetite and digestion.'
+          ],
+          properties: { Rasa: 'Katu (pungent)', Guna: 'Guru (heavy), Snigdha (oily)', Virya: 'Ushna (hot)', Vipaka: 'Madhura (sweet)' },
+          dosha: { vata: -30, pitta: 10, kapha: -30 },
+          prep: [
+            { name: 'Ardraka Pana (Ginger Drink)', desc: 'Steep fresh grated ginger in hot water with a squeeze of lemon; drink before meals to stimulate digestion.' },
+            { name: 'Ginger-Honey Paste', desc: 'Mix fresh ginger juice with honey and take a teaspoon to relieve cough and throat irritation.' }
+          ]
+        }
+      },
+{
+        id: 'amla',
+        name: 'Amla (Indian Gooseberry)', tamil: 'நெல்லிக்காய்', sanskrit: 'आमलकी',
+        botanical: 'Phyllanthus emblica', family: 'Phyllanthaceae', emoji: '🟢',
+        gradient: 'linear-gradient(135deg, #7a9c4a, #b6d17a)',
+        tradition: 'both',
+        ailments: ['immunity', 'digestion', 'hair', 'skin'],
+        shortUse: 'Vitamin C-rich fruit for immunity, digestion, and hair health.',
+        parts: ['Fruit', 'Juice', 'Dried powder'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Indian%20Gooseberry%20(Amla).jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Fruits%20of%20Phyllanthus%20emblica.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Phyllanthus%20officinalis.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Nellikai (amla fruit) taken fresh or as juice to cool the body and support digestion.',
+            'Used in legiyams (herbal jams) as a base for immunity-building tonics.',
+            'Amla oil applied to hair to strengthen roots and reduce premature greying.',
+            'Dried amla powder used in Siddha formulations for eye health.'
+          ],
+          prep: [
+            { name: 'Nellikai Juice', desc: 'Blend fresh amla with a little water, strain, and drink on an empty stomach to support digestion and immunity.' },
+            { name: 'Nellikai Oil Massage', desc: 'Warm amla-infused coconut oil and massage into the scalp weekly to support hair strength.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Amalaki is considered one of the richest natural sources of Vitamin C and a key Rasayana herb.',
+            'Balances all three doshas and is used to support digestion, immunity, and eye health.',
+            'A primary ingredient in classical formulations such as Chyawanprash and Triphala.',
+            'Amla oil is widely used in Ayurvedic hair care to strengthen and darken hair.'
+          ],
+          properties: { Rasa: 'Most tastes except salty; predominantly Amla (sour)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Sheeta (cool)', Vipaka: 'Madhura (sweet)' },
+          dosha: { vata: -20, pitta: -30, kapha: -10 },
+          prep: [
+            { name: 'Amalaki Churna in Water', desc: 'Mix half a teaspoon of dried amla powder in warm water and take in the morning to support digestion and immunity.' },
+            { name: 'Amla Hair Oil', desc: 'Simmer dried amla pieces in coconut oil until fragrant, cool, strain, and use for scalp massage.' }
+          ]
+        }
+      },
+      {
+        id: 'moringa',
+        name: 'Moringa (Drumstick)', tamil: 'முருங்கை', sanskrit: 'शिग्रु',
+        botanical: 'Moringa oleifera', family: 'Moringaceae', emoji: '🌳',
+        gradient: 'linear-gradient(135deg, #4d7a3f, #8fbf6a)',
+        tradition: 'both',
+        ailments: ['immunity', 'nutrition', 'digestion', 'inflammation'],
+        shortUse: 'Nutrient-dense leaves and pods for immunity and general strength.',
+        parts: ['Leaves', 'Pods', 'Seeds', 'Flowers'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Moringa%20oleifera%20drumstick%20pods.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/The%20tree%20and%20seedpods%20of%20Moringa%20oleifera.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Moringa%20oleifera%2001.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Murungai ilai (moringa leaves) cooked into keerai (greens) for general nourishment.',
+            'Murungai pods used in sambar and traditional soups to support digestion.',
+            'Leaf juice given to nursing mothers to support strength and lactation.',
+            'Flowers used in Siddha preparations for joint and bone health.'
+          ],
+          prep: [
+            { name: 'Murungai Keerai Soup', desc: 'Cook moringa leaves with garlic, pepper, and cumin into a light soup to support immunity and digestion.' },
+            { name: 'Murungai Leaf Juice', desc: 'Extract juice from fresh moringa leaves and take a small amount with honey for a nutrient boost.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Shigru is used in Ayurveda to balance Kapha and support healthy joints.',
+            'Leaves and pods are valued for their nutrient density and are used as a general tonic.',
+            'Used traditionally to support digestion and reduce inflammation.',
+            'Seeds and root are used in specific formulations for joint and respiratory health.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Katu (pungent)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 10, pitta: 10, kapha: -30 },
+          prep: [
+            { name: 'Shigru Leaf Soup', desc: 'Cook fresh moringa leaves with light spices into a thin soup and take with meals to support digestion and nutrition.' },
+            { name: 'Moringa Pod Curry', desc: 'Cook moringa pods with turmeric and light spices as a regular dietary addition for general wellness.' }
+          ]
+        }
+      },
+      {
+        id: 'aloe-vera',
+        name: 'Aloe Vera', tamil: 'கற்றாழை', sanskrit: 'घृतकुमारी',
+        botanical: 'Aloe vera', family: 'Asphodelaceae', emoji: '🪴',
+        gradient: 'linear-gradient(135deg, #4a8f6a, #8fd6a8)',
+        tradition: 'both',
+        ailments: ['skin', 'digestion', 'hair', 'burns'],
+        shortUse: 'Cooling gel for skin healing, hair care, and digestive comfort.',
+        parts: ['Leaf gel', 'Juice'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Aloe%20vera%20plant.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Aloe%20Vera.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Aloe%20barbadensis.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Katrazhai (aloe vera) gel applied to burns, wounds, and skin irritation for cooling relief.',
+            'Aloe juice taken in small amounts to support digestion and relieve constipation.',
+            'Gel mixed with lemon and applied to the scalp to reduce dandruff.',
+            'Used in Siddha formulations for cooling internal heat conditions.'
+          ],
+          prep: [
+            { name: 'Katrazhai Gel Application', desc: 'Extract fresh gel from an aloe leaf and apply directly to sunburns, minor wounds, or irritated skin.' },
+            { name: 'Katrazhai Juice', desc: 'Blend fresh aloe gel with water and a little lime juice; take a small amount to ease digestion.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Ghritakumari is classified as a cooling herb that pacifies Pitta.',
+            'Used topically for burns, wounds, and skin conditions for its soothing properties.',
+            'Taken internally in small amounts to support digestion and liver function.',
+            'Used in hair oils and formulations to support scalp health.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Madhura (sweet)', Guna: 'Guru (heavy), Snigdha (oily)', Virya: 'Sheeta (cool)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 0, pitta: -30, kapha: 10 },
+          prep: [
+            { name: 'Aloe Gel for Skin', desc: 'Apply fresh aloe gel directly to sunburned or irritated skin to cool and soothe.' },
+            { name: 'Aloe Juice (small dose)', desc: 'Take a tablespoon of fresh aloe juice mixed with water in the morning to support digestion, under guidance for regular use.' }
+          ]
+        }
+      },
+      {
+        id: 'fenugreek',
+        name: 'Fenugreek', tamil: 'வெந்தயம்', sanskrit: 'मेथिका',
+        botanical: 'Trigonella foenum-graecum', family: 'Fabaceae', emoji: '🌾',
+        gradient: 'linear-gradient(135deg, #a87c3a, #d9b26a)',
+        tradition: 'both',
+        ailments: ['digestion', 'diabetes-support', 'lactation', 'hair'],
+        shortUse: 'Bitter seed used for digestion, blood sugar support, and hair care.',
+        parts: ['Seeds', 'Leaves'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Trigonella%20foenum-graecum.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Fenugreek%20seeds.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Fenugreek%20seed.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Vendhayam (fenugreek seeds) soaked overnight and taken to ease digestion and bloating.',
+            'Used in porridge (vendhaya kanji) for nursing mothers to support lactation.',
+            'Fenugreek paste applied to the scalp to reduce dandruff and support hair growth.',
+            'Roasted seeds ground into spice mixes for digestive support.'
+          ],
+          prep: [
+            { name: 'Vendhaya Kanji (Fenugreek Porridge)', desc: 'Soak fenugreek seeds overnight, cook into a light porridge with rice, and take warm to support digestion and lactation.' },
+            { name: 'Vendhayam Hair Paste', desc: 'Soak fenugreek seeds, grind into a paste, and apply to the scalp for 30 minutes before washing to support hair health.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Methika seeds are used to kindle digestive fire and relieve bloating and gas.',
+            'Traditionally used to support healthy blood sugar levels as part of diet.',
+            'Used to support lactation in nursing mothers.',
+            'Seed paste applied to hair and scalp to reduce dandruff and support growth.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Katu (pungent)', Guna: 'Laghu (light), Snigdha (oily)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: -20, pitta: 10, kapha: -20 },
+          prep: [
+            { name: 'Soaked Fenugreek Water', desc: 'Soak a teaspoon of fenugreek seeds overnight in water; drink the water and chew the seeds in the morning to support digestion.' },
+            { name: 'Methi Hair Mask', desc: 'Grind soaked fenugreek seeds into a paste and apply to hair and scalp for 20-30 minutes before rinsing.' }
+          ]
+        }
+      },
+      {
+        id: 'curry-leaf',
+        name: 'Curry Leaf', tamil: 'கறிவேப்பிலை', sanskrit: 'महानिम्ब',
+        botanical: 'Murraya koenigii', family: 'Rutaceae', emoji: '🍃',
+        gradient: 'linear-gradient(135deg, #2f6b3a, #5fa06a)',
+        tradition: 'both',
+        ailments: ['digestion', 'hair', 'diabetes-support', 'nausea'],
+        shortUse: 'Aromatic leaf used for digestion, hair health, and blood sugar support.',
+        parts: ['Leaves', 'Root'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Murraya%20koenigii%20leaves%20-%20curry%20leaves.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/A%20curry%20leaf%20in%20Kitchen%20garden.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Karivepilai (curry leaves) used in daily cooking to support digestion and gut health.',
+            'Fresh leaf juice taken with buttermilk to relieve nausea and morning sickness.',
+            'Leaves crushed and applied to hair to reduce greying and support scalp health.',
+            'Used in Siddha remedies for supporting healthy blood sugar levels.'
+          ],
+          prep: [
+            { name: 'Karivepilai Buttermilk', desc: 'Blend a handful of fresh curry leaves into buttermilk and drink to ease nausea and support digestion.' },
+            { name: 'Curry Leaf Hair Oil', desc: 'Simmer curry leaves in coconut oil until they darken, cool, strain, and massage into the scalp.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Used in Ayurveda to stimulate digestion (agni) and relieve nausea.',
+            'Traditionally included in the diet to support healthy blood sugar levels.',
+            'Leaf paste and oil used to support hair strength and reduce premature greying.',
+            'Considered light and dry, useful for balancing Kapha.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Katu (pungent)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 10, pitta: 10, kapha: -30 },
+          prep: [
+            { name: 'Curry Leaf Chutney', desc: 'Grind fresh curry leaves with a little tamarind, chili, and salt into a chutney to take with meals for digestion.' },
+            { name: 'Curry Leaf Oil Massage', desc: 'Infuse coconut oil with curry leaves over low heat, cool, and use for regular scalp massage.' }
+          ]
+        }
+      },
+{
+        id: 'garlic',
+        name: 'Garlic', tamil: 'பூண்டு', sanskrit: 'लशुन',
+        botanical: 'Allium sativum', family: 'Amaryllidaceae', emoji: '🧄',
+        gradient: 'linear-gradient(135deg, #b8a888, #8a7a5a)',
+        tradition: 'both',
+        ailments: ['immunity', 'digestion', 'heart', 'inflammation'],
+        shortUse: 'Pungent bulb used for immunity, heart health, and digestion.',
+        parts: ['Bulb', 'Cloves', 'Oil'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Allium%20sativum%20-%20Garlic%20-%2001.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Allium%20sativum%20001.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Garlic%20plant%20allium%20sativum.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Poondu (garlic) used in kashayams for cough, cold, and digestive complaints.',
+            'Garlic oil (poondu ennai) applied to joints for pain relief.',
+            'Raw garlic taken with honey to support heart and immune health.',
+            'Used in Siddha formulations to reduce excess vatha (wind-related) conditions.'
+          ],
+          prep: [
+            { name: 'Poondu Kashayam', desc: 'Boil crushed garlic cloves with pepper and cumin in water; strain and drink warm for cough and cold relief.' },
+            { name: 'Poondu Oil Massage', desc: 'Warm garlic-infused sesame oil and massage into painful joints for relief.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Lashuna is a Rasayana herb known for its heating and stimulating properties.',
+            'Used to support cardiovascular health and healthy cholesterol levels.',
+            'Traditionally used to kindle digestive fire and expel intestinal parasites.',
+            'Applied externally in oils for joint and muscular pain.'
+          ],
+          properties: { Rasa: 'Most tastes except sour; predominantly pungent', Guna: 'Guru (heavy), Snigdha (oily)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: -30, pitta: 10, kapha: -20 },
+          prep: [
+            { name: 'Lashuna Kshirapaka (Garlic Milk)', desc: 'Boil crushed garlic cloves in milk, strain, and drink warm at night to support joint and heart health.' },
+            { name: 'Garlic Oil for Joints', desc: 'Infuse sesame oil with crushed garlic over low heat and use for massaging stiff joints.' }
+          ]
+        }
+      },
+      {
+        id: 'black-pepper',
+        name: 'Black Pepper', tamil: 'மிளகு', sanskrit: 'मरीच',
+        botanical: 'Piper nigrum', family: 'Piperaceae', emoji: '⚫',
+        gradient: 'linear-gradient(135deg, #4a3f35, #7a6a55)',
+        tradition: 'both',
+        ailments: ['digestion', 'respiratory', 'immunity', 'circulation'],
+        shortUse: 'Warming spice that stimulates digestion and clears respiratory congestion.',
+        parts: ['Dried fruit (peppercorns)', 'Powder'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Black%20Pepper%20(Piper%20nigrum)%20fruits.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Piper%20nigrum%20001.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Black%20pepper%20whole.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Milagu (black pepper) used in kudineer for cold, cough, and congestion.',
+            'Added to rasam and other dishes to stimulate digestion.',
+            'Used with honey for sore throat and to clear phlegm.',
+            'Considered a key ingredient in many Siddha respiratory formulations.'
+          ],
+          prep: [
+            { name: 'Milagu Rasam', desc: 'Simmer crushed pepper, tamarind, and tomato into a light rasam soup to aid digestion and relieve congestion.' },
+            { name: 'Milagu-Honey Mix', desc: 'Crush a few peppercorns and mix with honey; take a small amount to soothe a sore throat.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Maricha is used to enhance the bioavailability of other herbs and kindle digestive fire.',
+            'Used in classical formulations like Trikatu for respiratory and digestive support.',
+            'Helps clear excess Kapha and supports healthy circulation.',
+            'Used topically and internally for cold-related conditions.'
+          ],
+          properties: { Rasa: 'Katu (pungent)', Guna: 'Laghu (light), Tikshna (sharp)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: -10, pitta: 20, kapha: -30 },
+          prep: [
+            { name: 'Trikatu Churna (with ginger, long pepper)', desc: 'Mix equal parts black pepper, dried ginger, and long pepper powder; take a pinch with honey before meals to stimulate digestion.' },
+            { name: 'Pepper-Honey for Cough', desc: 'Mix a pinch of ground black pepper with honey and take to relieve cough and clear congestion.' }
+          ]
+        }
+      },
+      {
+        id: 'cumin',
+        name: 'Cumin', tamil: 'சீரகம்', sanskrit: 'जीरक',
+        botanical: 'Cuminum cyminum', family: 'Apiaceae', emoji: '🌰',
+        gradient: 'linear-gradient(135deg, #8a6a3a, #c9a866)',
+        tradition: 'both',
+        ailments: ['digestion', 'lactation', 'nausea', 'bloating'],
+        shortUse: 'Aromatic seed that eases digestion, bloating, and nausea.',
+        parts: ['Seeds', 'Powder'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Cuminum%20cyminum.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Cumin%20Seeds.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Seeragam (cumin) water given to new mothers to support digestion and lactation.',
+            'Roasted cumin powder mixed with buttermilk for indigestion and bloating.',
+            'Used in kashayams for stomach pain and gas.',
+            'Included in daily cooking to aid digestion of heavy foods.'
+          ],
+          prep: [
+            { name: 'Seeraga Jeeraga Vellam (Cumin Water)', desc: 'Boil roasted cumin seeds in water, strain, and drink warm after meals to ease bloating and support digestion.' },
+            { name: 'Cumin Buttermilk', desc: 'Mix roasted cumin powder into buttermilk and drink after meals to relieve indigestion.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Jiraka is used to kindle digestive fire and relieve gas and bloating.',
+            'Traditionally given to nursing mothers to support digestion and lactation.',
+            'Used in classical formulations for nausea and stomach discomfort.',
+            'Considered light and easy to digest, useful for all constitutions.'
+          ],
+          properties: { Rasa: 'Katu (pungent), Tikta (bitter)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: -20, pitta: 0, kapha: -20 },
+          prep: [
+            { name: 'Jeera Water', desc: 'Boil a teaspoon of cumin seeds in water, strain, and drink warm after meals to support digestion and reduce bloating.' },
+            { name: 'Roasted Cumin Powder', desc: 'Dry-roast cumin seeds, grind into powder, and sprinkle over buttermilk or salads to aid digestion.' }
+          ]
+        }
+      },
+      {
+        id: 'hibiscus',
+        name: 'Hibiscus', tamil: 'செம்பருத்தி', sanskrit: 'जपापुष्प',
+        botanical: 'Hibiscus rosa-sinensis', family: 'Malvaceae', emoji: '🌺',
+        gradient: 'linear-gradient(135deg, #c0304a, #e8637a)',
+        tradition: 'both',
+        ailments: ['hair', 'skin', 'menstrual-health', 'cooling'],
+        shortUse: 'Cooling flower traditionally used for hair growth and skin health.',
+        parts: ['Flowers', 'Leaves'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Hibiscus%20rosa-sinensis%20flower%202.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Red%20coloured%20Hibiscus%20rosa-sinensis.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Sembaruthi (hibiscus) flowers ground into paste and applied to hair for growth and shine.',
+            'Flower and leaf paste used to soothe scalp irritation and dandruff.',
+            'Used in Siddha preparations to support healthy menstrual cycles.',
+            'Petals used in cooling face packs for skin health.'
+          ],
+          prep: [
+            { name: 'Sembaruthi Hair Oil', desc: 'Simmer hibiscus flowers and leaves in coconut oil until the oil darkens, cool, strain, and use for scalp massage.' },
+            { name: 'Sembaruthi Paste', desc: 'Grind fresh hibiscus flowers with a little water into a paste and apply to hair or scalp for 30 minutes before rinsing.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Japapushpa is used in Ayurveda for hair care to support growth and reduce hair fall.',
+            'Considered cooling and used to pacify Pitta-related skin conditions.',
+            'Used traditionally to support healthy menstrual flow.',
+            'Petals used in cooling formulations for the skin and complexion.'
+          ],
+          properties: { Rasa: 'Kashaya (astringent), Tikta (bitter)', Guna: 'Laghu (light), Snigdha (oily)', Virya: 'Sheeta (cool)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 0, pitta: -30, kapha: 10 },
+          prep: [
+            { name: 'Hibiscus Hair Oil', desc: 'Infuse coconut oil with hibiscus flowers and leaves over low heat, cool, strain, and massage into the scalp weekly.' },
+            { name: 'Hibiscus Flower Paste', desc: 'Grind fresh hibiscus petals into a paste and apply as a hair mask to support scalp health.' }
+          ]
+        }
+      },
+      {
+        id: 'cinnamon',
+        name: 'Cinnamon', tamil: 'கருவா', sanskrit: 'दारुचिनी',
+        botanical: 'Cinnamomum verum', family: 'Lauraceae', emoji: '🟤',
+        gradient: 'linear-gradient(135deg, #8a4a2a, #c07a4a)',
+        tradition: 'both',
+        ailments: ['digestion', 'circulation', 'diabetes-support', 'respiratory'],
+        shortUse: 'Warming bark spice for digestion, circulation, and blood sugar support.',
+        parts: ['Bark', 'Powder', 'Oil'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Cinnamomum%20verum%20spices.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Cinnamomum%20verum%20002.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Karuvapatta (cinnamon bark) used in kashayams for cold, cough, and digestive complaints.',
+            'Added to warm drinks to improve circulation and warmth in the body.',
+            'Used traditionally to support healthy blood sugar levels.',
+            'Included in spice blends for digestive support.'
+          ],
+          prep: [
+            { name: 'Karuvapatta Kashayam', desc: 'Boil a small piece of cinnamon bark with ginger and pepper in water; strain and drink warm for cold and digestion.' },
+            { name: 'Cinnamon Honey Water', desc: 'Steep a cinnamon stick in hot water, add honey, and drink to support digestion and warmth.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Twak (cinnamon) is used to kindle digestive fire and improve circulation.',
+            'Traditionally used to support healthy blood sugar as part of the diet.',
+            'Used in formulations for respiratory congestion and cold conditions.',
+            'Considered warming and useful for balancing Kapha and Vata.'
+          ],
+          properties: { Rasa: 'Katu (pungent), Madhura (sweet), Tikta (bitter)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: -20, pitta: 10, kapha: -30 },
+          prep: [
+            { name: 'Cinnamon Tea', desc: 'Simmer a cinnamon stick in water for 5-10 minutes, strain, and drink warm to support digestion and circulation.' },
+            { name: 'Cinnamon-Honey Mix', desc: 'Mix a pinch of cinnamon powder with honey and take in the morning to support metabolism.' }
+          ]
+        }
+      },
+      {
+        id: 'cardamom',
+        name: 'Cardamom', tamil: 'ஏலக்காய்', sanskrit: 'एला',
+        botanical: 'Elettaria cardamomum', family: 'Zingiberaceae', emoji: '🌱',
+        gradient: 'linear-gradient(135deg, #4a7a5a, #7ab08a)',
+        tradition: 'both',
+        ailments: ['digestion', 'respiratory', 'oral-health', 'nausea'],
+        shortUse: 'Aromatic pod that freshens breath and supports digestion.',
+        parts: ['Seed pods', 'Seeds'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Elettaria%20cardamomum%2001.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Cardamom.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Elakkai (cardamom) chewed after meals to freshen breath and aid digestion.',
+            'Used in kashayams for cough and respiratory congestion.',
+            'Added to warm milk for children to ease digestive discomfort.',
+            'Used in Siddha sweets and tonics for its warming, digestive properties.'
+          ],
+          prep: [
+            { name: 'Elakkai Milk', desc: 'Simmer crushed cardamom pods in warm milk and drink at night to support digestion and relaxation.' },
+            { name: 'Elakkai Chewing', desc: 'Chew a whole cardamom pod after meals to freshen breath and aid digestion.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Ela is used to stimulate digestion and freshen breath.',
+            'Used in formulations for respiratory conditions like cough and congestion.',
+            'Considered balancing for all three doshas in moderate amounts.',
+            'Added to warm milk and teas for its soothing, aromatic qualities.'
+          ],
+          properties: { Rasa: 'Katu (pungent), Madhura (sweet)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Sheeta (cool)', Vipaka: 'Madhura (sweet)' },
+          dosha: { vata: -10, pitta: -10, kapha: -10 },
+          prep: [
+            { name: 'Elaichi Milk', desc: 'Simmer crushed cardamom pods in warm milk with a pinch of saffron; drink before bed for digestion and relaxation.' },
+            { name: 'Cardamom Tea', desc: 'Steep crushed cardamom pods in hot water for a soothing digestive tea after meals.' }
+          ]
+        }
+      },
+    
+      {
+        id: 'vetiver',
+        name: 'Vetiver', tamil: 'வெட்டிவேர்', sanskrit: 'उशीर',
+        botanical: 'Chrysopogon zizanioides', family: 'Poaceae', emoji: '🌾',
+        gradient: 'linear-gradient(135deg, #5a4a2f, #9c8560)',
+        tradition: 'both',
+        ailments: ['cooling', 'skin', 'stress', 'urinary-health'],
+        shortUse: 'Fragrant root grass, traditionally woven into cooling summer mats and screens.',
+        parts: ['Root'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Chrysopogon%20zizanioides.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Vettiver root woven into mats, curtains and fans that are splashed with water to cool homes in summer.',
+            'Root-infused water taken to cool the body and soothe burning sensations.',
+            'Used in traditional formulations to support skin health and calm irritation.',
+            'Considered supportive for urinary comfort in traditional practice.'
+          ],
+          prep: [
+            { name: 'Vettiver Water', desc: 'Soak vetiver root in water overnight, strain, and drink the fragrant water to cool the body in hot weather.' },
+            { name: 'Vettiver Cooling Mat/Fan', desc: 'Traditional woven vetiver root screens are dampened with water so the breeze passing through carries a cooling, fragrant effect.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Ushira is classified as one of Ayurveda\'s primary cooling herbs, used to pacify Pitta.',
+            'Root used in formulations for fever, excessive thirst, and burning sensations.',
+            'Used in skincare preparations for its soothing, cooling properties.',
+            'Considered calming for the mind and supportive during hot weather.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Madhura (sweet)', Guna: 'Laghu (light), Snigdha (oily)', Virya: 'Sheeta (cool)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 0, pitta: -30, kapha: 10 },
+          prep: [
+            { name: 'Ushira Sharbat', desc: 'Steep vetiver root in water, sweeten lightly, and drink chilled to cool the body during summer.' }
+          ]
+        }
+      },
+      {
+        id: 'shatavari',
+        name: 'Shatavari (Wild Asparagus)', tamil: 'சாத்தாவரி', sanskrit: 'शतावरी',
+        botanical: 'Asparagus racemosus', family: 'Asparagaceae', emoji: '🌱',
+        gradient: 'linear-gradient(135deg, #4a6b4a, #85b085)',
+        tradition: 'ayurveda',
+        ailments: ['womens-health', 'digestion', 'lactation', 'immunity'],
+        shortUse: '"Root of a hundred roots" — a leading Ayurvedic tonic for women\'s reproductive health.',
+        parts: ['Root (tubers)'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Asparagus%20racemosus.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Shatavari%20(Kannada-%20%E0%B2%B6%E0%B2%A4%E0%B2%BE%E0%B2%B5%E0%B2%B0%E0%B2%BF)%20(11544443394).jpg'
+        ],
+        ayurveda: {
+          uses: [
+            'Shatavari is considered Ayurveda\'s foremost herb for the female reproductive system.',
+            'Traditionally used to support healthy lactation in nursing mothers.',
+            'Used as a Rasayana (rejuvenative) tonic to support strength and immunity.',
+            'Considered supportive for digestive health, particularly for balancing excess acidity.'
+          ],
+          properties: { Rasa: 'Madhura (sweet), Tikta (bitter)', Guna: 'Guru (heavy), Snigdha (oily)', Virya: 'Sheeta (cool)', Vipaka: 'Madhura (sweet)' },
+          dosha: { vata: -30, pitta: -30, kapha: 10 },
+          prep: [
+            { name: 'Shatavari Churna in Milk', desc: 'Mix a small amount of shatavari root powder into warm milk with a little ghee; take at night to support women\'s health and overall strength.' },
+            { name: 'Shatavari for Lactation', desc: 'A pinch of shatavari powder in warm milk is traditionally taken by nursing mothers to support healthy milk supply.' }
+          ]
+        }
+      },
+      {
+        id: 'guduchi',
+        name: 'Guduchi (Giloy)', tamil: 'அமிர்தவல்லி', sanskrit: 'गुडूची',
+        botanical: 'Tinospora cordifolia', family: 'Menispermaceae', emoji: '🍃',
+        gradient: 'linear-gradient(135deg, #4a7a4a, #7ab080)',
+        tradition: 'both',
+        ailments: ['immunity', 'fever', 'liver', 'digestion'],
+        shortUse: 'Heart-leaved climbing vine, called "Amrita" (nectar of immortality) for its immune-supporting reputation.',
+        parts: ['Stem', 'Leaves'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Amirtavalli%20(Tamil-%20%E0%AE%85%E0%AE%AE%E0%AE%BF%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AE%B5%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AE%BF)%20(11544340166).jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Fruits%20and%20stem%20of%20Tinospora%20cordifolia.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Amirtavalli (guduchi) stem decoction used traditionally during fevers and infections to support recovery.',
+            'Believed most potent in Siddha tradition when the vine is grown climbing on a neem tree.',
+            'Used to support liver function and general immunity.',
+            'Included in traditional preparations for joint comfort.'
+          ],
+          prep: [
+            { name: 'Amirtavalli Kudineer', desc: 'Boil fresh guduchi stem pieces in water, reduce, strain, and take a small amount to support immunity during fever or infection.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Guduchi is called "Amrita" in Sanskrit, meaning nectar of immortality, for its Rasayana (rejuvenative) reputation.',
+            'One of Ayurveda\'s primary herbs for supporting healthy immune response.',
+            'Used in classical formulations for fever management (Jwarahara).',
+            'Traditionally used to support liver function and healthy digestion.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Kashaya (astringent)', Guna: 'Laghu (light), Snigdha (oily)', Virya: 'Ushna (hot)', Vipaka: 'Madhura (sweet)' },
+          dosha: { vata: -10, pitta: -10, kapha: -10 },
+          prep: [
+            { name: 'Guduchi Kashaya (Decoction)', desc: 'Boil fresh or dried guduchi stem in water, reduce by half, strain, and take a small amount to support immunity, especially during seasonal illness.' }
+          ]
+        },
+        caution: 'Some recent clinical reports have linked concentrated Tinospora cordifolia (giloy) supplements to rare cases of liver injury. Traditional decoctions in modest amounts are generally the more conservative approach; those with existing liver conditions should consult a doctor before use.'
+      },
+      {
+        id: 'kadukkai',
+        name: 'Kadukkai (Haritaki)', tamil: 'கடுக்காய்', sanskrit: 'हरीतकी',
+        botanical: 'Terminalia chebula', family: 'Combretaceae', emoji: '🌰',
+        gradient: 'linear-gradient(135deg, #6b5a3a, #a08a60)',
+        tradition: 'both',
+        ailments: ['digestion', 'immunity', 'oral-health', 'detox'],
+        shortUse: 'Called the "King of Medicines" — a key ingredient of the classical formula Triphala.',
+        parts: ['Dried fruit'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Haritaki%20(Terminalia%20chebula)%20fruits.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Kadukkai fruit is a staple in Siddha digestive and detox formulations.',
+            'Kadukkai kashayam given on an empty stomach periodically to support digestion and clear the bowels.',
+            'Used in traditional oral care for gum health.',
+            'A core ingredient in the classical Triphala combination shared with Ayurveda.'
+          ],
+          prep: [
+            { name: 'Kadukkai Kashayam', desc: 'Boil dried kadukkai fruit pieces in water, strain, and take a small amount in the early morning on an empty stomach, occasionally, to support digestion.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Haritaki is revered as the "King of Medicines" in Ayurveda and is the primary ingredient in Triphala.',
+            'Used to support healthy digestion, regular elimination, and detoxification.',
+            'Traditionally considered supportive for memory and mental clarity (Medhya quality).',
+            'Used in formulations for oral health, including as a gargle.'
+          ],
+          properties: { Rasa: 'Five tastes except salty; astringent dominant', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Ushna (hot)', Vipaka: 'Madhura (sweet)' },
+          dosha: { vata: -20, pitta: -10, kapha: -20 },
+          prep: [
+            { name: 'Haritaki Churna', desc: 'Take a small amount of dried haritaki powder with warm water before bed occasionally to support digestion and gentle detoxification.' },
+            { name: 'Triphala (Haritaki + Amla + Bibhitaki)', desc: 'A classical combination of equal parts of the three fruits, taken as a powder or tablet at night to support overall digestive health.' }
+          ]
+        }
+      }, 
+  
+      {
+        id: 'pomegranate',
+        name: 'Pomegranate', tamil: 'மாதுளை', sanskrit: 'दाडिम',
+        botanical: 'Punica granatum', family: 'Lythraceae', emoji: '🔴',
+        gradient: 'linear-gradient(135deg, #9c1f3a, #d94f6a)',
+        tradition: 'both',
+        ailments: ['digestion', 'immunity', 'heart', 'blood-health'],
+        shortUse: 'Antioxidant-rich fruit supporting heart health and digestion.',
+        parts: ['Fruit', 'Seeds', 'Peel', 'Bark'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Pomegranate%20fruit%20-%20whole%20and%20piece%20with%20arils.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Pomegranate%20(Punica%20granatum)%20seeds.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Madhulai (pomegranate) fruit taken to support blood health and recovery from illness.',
+            'Dried peel used in Siddha remedies for diarrhea and digestive upset.',
+            'Juice given to support strength during convalescence.',
+            'Bark used traditionally in preparations for intestinal health.'
+          ],
+          prep: [
+            { name: 'Madhulai Juice', desc: 'Extract fresh pomegranate juice and drink daily to support blood health and recovery.' },
+            { name: 'Dried Peel Decoction', desc: 'Boil dried pomegranate peel in water, strain, and take a small amount to ease diarrhea.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Dadima is considered a heart tonic and blood purifier in Ayurveda.',
+            'Used to support digestion and is included in formulations for anemia.',
+            'The peel and bark are used in remedies for digestive upset and intestinal worms.',
+            'Seeds are considered nourishing and are used in Rasayana preparations.'
+          ],
+          properties: { Rasa: 'Madhura (sweet), Amla (sour), Kashaya (astringent)', Guna: 'Laghu (light), Snigdha (oily)', Virya: 'Anushna-Asheeta (neither too hot nor cold)', Vipaka: 'Madhura (sweet)' },
+          dosha: { vata: -20, pitta: -20, kapha: 10 },
+          prep: [
+            { name: 'Dadima Juice', desc: 'Drink fresh pomegranate juice daily to support heart health and blood building.' },
+            { name: 'Pomegranate Peel Decoction', desc: 'Boil dried pomegranate peel in water and take in small amounts to ease digestive upset.' }
+          ]
+        }
+      },
+     {
+        id: 'betel-leaf',
+        name: 'Betel Leaf', tamil: 'வெற்றிலை', sanskrit: 'ताम्बूल',
+        botanical: 'Piper betle', family: 'Piperaceae', emoji: '🍃',
+        gradient: 'linear-gradient(135deg, #2f5a2f, #5f9c5f)',
+        tradition: 'both',
+        ailments: ['digestion', 'oral-health', 'respiratory', 'wound-care'],
+        shortUse: 'Aromatic leaf chewed for digestion and oral health.',
+        parts: ['Leaves'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Betel%20(Vettila).JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/\'Paan\'%20or%20Betel%20or%20Piper%20betle%20leaf.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Vetrilai (betel leaf) chewed after meals to aid digestion and freshen breath.',
+            'Leaf juice applied to minor wounds and cuts for its antiseptic properties.',
+            'Warmed leaves applied to the chest to relieve cough and congestion.',
+            'Used in traditional ceremonies and as a digestive aid in Siddha practice.'
+          ],
+          prep: [
+            { name: 'Vetrilai Chewing', desc: 'Chew a fresh betel leaf with a small amount of areca nut and lime after meals to aid digestion (in moderation).' },
+            { name: 'Warm Leaf Chest Application', desc: 'Warm a betel leaf slightly with a little oil and place on the chest to ease cough and congestion.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Tambula (betel leaf) is used to stimulate digestion and freshen breath.',
+            'Used in classical formulations for respiratory congestion.',
+            'Leaf juice used topically for minor wounds and skin irritation.',
+            'Considered pungent and heating, useful for balancing Kapha.'
+          ],
+          properties: { Rasa: 'Katu (pungent), Tikta (bitter)', Guna: 'Laghu (light), Tikshna (sharp)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: -10, pitta: 10, kapha: -20 },
+          prep: [
+            { name: 'Tambula Digestive Chew', desc: 'Chew a fresh betel leaf after meals to stimulate digestion (avoid regular heavy use with tobacco or lime).' },
+            { name: 'Betel Leaf Poultice', desc: 'Warm a betel leaf slightly and apply to the chest to ease congestion and cough.' }
+          ]
+        }
+      },
+      {
+        id: 'lemongrass',
+        name: 'Lemongrass', tamil: 'எலுமிச்சம்புல்', sanskrit: 'भूतृण',
+        botanical: 'Cymbopogon citratus', family: 'Poaceae', emoji: '🌿',
+        gradient: 'linear-gradient(135deg, #7a9c3a, #b6d16a)',
+        tradition: 'both',
+        ailments: ['digestion', 'stress', 'fever', 'respiratory'],
+        shortUse: 'Citrusy grass used for digestion, fever, and relaxation.',
+        parts: ['Leaves', 'Stalks', 'Oil'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Lemongrass%20(Cymbopogon%20citratus)%201.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Lemongrass.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Elumichampul (lemongrass) leaves boiled into a tea for fever and cold relief.',
+            'Used to ease bloating and digestive discomfort after meals.',
+            'Leaf-infused water taken to calm the mind and reduce stress.',
+            'Used in traditional preparations for mild respiratory relief.'
+          ],
+          prep: [
+            { name: 'Elumichampul Tea', desc: 'Boil fresh or dried lemongrass leaves in water for 5-10 minutes, strain, and drink warm for fever, cold, or digestion.' },
+            { name: 'Lemongrass Steam Inhalation', desc: 'Add crushed lemongrass leaves to hot water and inhale the steam to ease congestion.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Bhutrina is used to support digestion and relieve bloating and gas.',
+            'Traditionally used to reduce mild fever and support the immune response.',
+            'Used in aromatic preparations to calm the mind and ease stress.',
+            'Considered light and useful for balancing Kapha.'
+          ],
+          properties: { Rasa: 'Katu (pungent), Tikta (bitter)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: -10, pitta: 10, kapha: -20 },
+          prep: [
+            { name: 'Lemongrass Tea', desc: 'Steep fresh lemongrass stalks in hot water for 5-10 minutes and drink to support digestion and relaxation.' },
+            { name: 'Lemongrass Steam', desc: 'Add crushed lemongrass to hot water for a calming steam inhalation to ease congestion.' }
+          ]
+        }
+      },
+      {
+        id: 'bael',
+        name: 'Bael (Wood Apple)', tamil: 'வில்வம்', sanskrit: 'बिल्व',
+        botanical: 'Aegle marmelos', family: 'Rutaceae', emoji: '🟠',
+        gradient: 'linear-gradient(135deg, #9c7a3a, #d9b56a)',
+        tradition: 'both',
+        ailments: ['digestion', 'diarrhea', 'diabetes-support', 'immunity'],
+        shortUse: 'Sacred fruit used for digestive and gut health.',
+        parts: ['Fruit', 'Leaves', 'Root', 'Bark'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Wood%20apple%2C%20Bael.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Bael%20fruit%20(Aegle%20marmelos)%20seeds.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Vilvam (bael) fruit pulp taken to support digestion and relieve constipation.',
+            'Unripe fruit used traditionally to manage diarrhea and dysentery.',
+            'Leaves used in Siddha remedies for supporting healthy blood sugar levels.',
+            'Considered a sacred tree, with leaves used in temple worship as well as medicine.'
+          ],
+          prep: [
+            { name: 'Vilvam Fruit Pulp', desc: 'Scoop the ripe bael fruit pulp and mix with a little jaggery; take on an empty stomach to support digestion.' },
+            { name: 'Vilvam Leaf Decoction', desc: 'Boil bael leaves in water, strain, and take a small amount to support healthy blood sugar levels.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Bilva is considered one of the best herbs for supporting healthy digestion and gut lining.',
+            'The unripe fruit is used traditionally to manage diarrhea and dysentery.',
+            'Leaves are used to support healthy blood sugar levels.',
+            'Bilva is one of the ten roots (Dashamula) used in classical Ayurvedic formulations.'
+          ],
+          properties: { Rasa: 'Kashaya (astringent), Tikta (bitter)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: -20, pitta: 10, kapha: -20 },
+          prep: [
+            { name: 'Bilva Fruit Pulp with Jaggery', desc: 'Mix ripe bael fruit pulp with a little jaggery and take on an empty stomach to support healthy digestion.' },
+            { name: 'Bilva Leaf Decoction', desc: 'Boil fresh bael leaves in water, strain, and take in small amounts to support digestion and blood sugar balance.' }
+          ]
+        }
+      },
+      {
+        id: 'brahmi',
+        name: 'Brahmi (Water Hyssop)', tamil: 'நீர்ப்பிரம்மி', sanskrit: 'ब्राह्मी',
+        botanical: 'Bacopa monnieri', family: 'Plantaginaceae', emoji: '🌱',
+        gradient: 'linear-gradient(135deg, #3a6b7a, #6ba0b0)',
+        tradition: 'both',
+        ailments: ['memory', 'stress', 'sleep', 'skin'],
+        shortUse: 'Cooling herb traditionally used to support memory and calm the mind.',
+        parts: ['Whole plant', 'Leaves'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Bacopa%20monnieri%20Brahmi%20flower.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Herb-of-grace%20(Bacopa%20monnieri)%20(7179193418).jpg'
+        ],
+        siddha: {
+          uses: [
+            'Neerpirami (brahmi) used to support memory, focus, and calm the mind.',
+            'Leaf juice taken to support restful sleep and reduce mental fatigue.',
+            'Used in Siddha oils applied to the scalp for cooling and relaxation.',
+            'Included in preparations to support skin healing.'
+          ],
+          prep: [
+            { name: 'Neerpirami Leaf Juice', desc: 'Extract juice from fresh brahmi leaves, mix with a little water, and take a small amount in the morning to support memory and calm.' },
+            { name: 'Neerpirami Oil Massage', desc: 'Infuse coconut oil with brahmi leaves over low heat, cool, strain, and massage into the scalp to calm the mind.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Brahmi is one of the most important Medhya Rasayana (brain tonic) herbs in Ayurveda.',
+            'Traditionally used to support memory, learning, and mental clarity.',
+            'Used to calm the nervous system and support restful sleep.',
+            'Applied in oils to cool and soothe the scalp and mind.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Kashaya (astringent)', Guna: 'Laghu (light), Snigdha (oily)', Virya: 'Sheeta (cool)', Vipaka: 'Madhura (sweet)' },
+          dosha: { vata: -20, pitta: -20, kapha: 10 },
+          prep: [
+            { name: 'Brahmi Ghrita or Powder in Milk', desc: 'Mix a small amount of dried brahmi powder into warm milk and take at night to support memory and calm sleep.' },
+            { name: 'Brahmi Oil Scalp Massage', desc: 'Warm brahmi-infused coconut oil and massage into the scalp to calm the mind and support hair health.' }
+          ]
+        }
+      },
+      
+        {
+        id: 'nilavembu',
+        name: 'Nilavembu (Green Chiretta)', tamil: 'நிலவேம்பு', sanskrit: 'भूनिम्ब',
+        botanical: 'Andrographis paniculata', family: 'Acanthaceae', emoji: '🌿',
+        gradient: 'linear-gradient(135deg, #2f6b2f, #5f9c5f)',
+        tradition: 'both',
+        ailments: ['fever', 'immunity', 'liver', 'digestion'],
+        shortUse: 'Extremely bitter herb central to Siddha fever remedies.',
+        parts: ['Whole plant', 'Leaves'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Andrographis%20paniculata%20Plant.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Andrographis%20paniculata%20001.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Nilavembu kudineer is one of the most well-known Siddha formulations, used widely for viral fevers including dengue-like symptoms.',
+            'Used to support liver health and clear toxins from the body.',
+            'Bitter tonic taken to boost general immunity during seasonal illness.',
+            'Distributed by Tamil Nadu government health clinics during fever outbreaks as a public health measure.'
+          ],
+          prep: [
+            { name: 'Nilavembu Kudineer', desc: 'Boil nilavembu with a mix of other bitter herbs (coriander, ginger, pepper) in water, reduce by half, strain, and drink warm during fever.' },
+            { name: 'Nilavembu Leaf Juice', desc: 'Extract juice from fresh leaves and take a small diluted amount to support liver health (very bitter; often mixed with honey).' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Bhunimba is classified as a bitter herb used to reduce fever and support liver function.',
+            'Used in formulations for jaundice and other liver-related conditions.',
+            'Considered a blood purifier and used to manage skin conditions linked to impure blood.',
+            'Used as a general immune-supporting bitter tonic.'
+          ],
+          properties: { Rasa: 'Tikta (bitter)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Sheeta (cool)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 10, pitta: -30, kapha: -20 },
+          prep: [
+            { name: 'Bhunimba Decoction', desc: 'Boil dried andrographis leaves in water, reduce, strain, and take a small amount to support fever recovery and liver health.' }
+          ]
+        }
+      },
+      {
+        id: 'adathoda',
+        name: 'Adathoda (Malabar Nut)', tamil: 'ஆடாதோடை', sanskrit: 'वासा',
+        botanical: 'Justicia adhatoda', family: 'Acanthaceae', emoji: '🌿',
+        gradient: 'linear-gradient(135deg, #3a7a4a, #6bb07a)',
+        tradition: 'both',
+        ailments: ['respiratory', 'cough', 'asthma-support', 'immunity'],
+        shortUse: 'Classic Siddha and Ayurvedic herb for cough, asthma, and respiratory relief.',
+        parts: ['Leaves', 'Root', 'Flowers'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Justicia%20adhatoda%20001.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/An%20image%20of%20Adhatoda%20vasica.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Adathodai (adathoda) leaves boiled into kashayams for cough, cold, and bronchitis.',
+            'Used as an expectorant to help clear mucus from the respiratory tract.',
+            'Leaf juice with honey given for children with persistent cough.',
+            'A core ingredient in many classical Siddha respiratory formulations.'
+          ],
+          prep: [
+            { name: 'Adathodai Kashayam', desc: 'Boil fresh adathoda leaves with ginger and pepper in water; strain and drink warm for cough and respiratory relief.' },
+            { name: 'Adathodai Leaf-Honey Juice', desc: 'Extract juice from fresh leaves, mix with honey, and take a small amount to soothe cough.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Vasa is one of the most important Ayurvedic herbs for respiratory conditions.',
+            'Used as an expectorant and bronchodilator for cough, asthma-like symptoms, and bronchitis.',
+            'The compound vasicine, isolated from this plant, has informed modern mucolytic medicines.',
+            'Used in classical formulations like Vasarishta for chest and lung support.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Kashaya (astringent)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Sheeta (cool)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 10, pitta: -20, kapha: -30 },
+          prep: [
+            { name: 'Vasa Kashaya', desc: 'Boil fresh vasa leaves in water, strain, and drink warm to ease cough and respiratory congestion.' },
+            { name: 'Vasarishta (traditional preparation)', desc: 'A fermented Ayurvedic preparation of vasa used for chronic cough; best taken as a ready-made classical formulation under guidance.' }
+          ]
+        }
+      },
+      
+      {
+        id: 'guava',
+        name: 'Guava', tamil: 'கொய்யா', sanskrit: 'अमरूद',
+        botanical: 'Psidium guajava', family: 'Myrtaceae', emoji: '🍈',
+        gradient: 'linear-gradient(135deg, #4a7a3a, #8fbf6a)',
+        tradition: 'both',
+        ailments: ['digestion', 'diabetes-support', 'oral-health', 'immunity'],
+        shortUse: 'Leaves and fruit used for digestion, blood sugar support, and oral health.',
+        parts: ['Fruit', 'Leaves'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Guava%20tree.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Psidium%20guajava%20fruit.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Koyya (guava) leaves chewed or boiled into tea to relieve diarrhea and stomach upset.',
+            'Leaf decoction used as a mouth rinse for gum health and toothache relief.',
+            'Ripe fruit taken to support digestion and general immunity.',
+            'Used traditionally to support healthy blood sugar levels.'
+          ],
+          prep: [
+            { name: 'Koyya Ilai Tea', desc: 'Boil fresh guava leaves in water, strain, and drink warm to ease diarrhea and support digestion.' },
+            { name: 'Guava Leaf Mouth Rinse', desc: 'Boil guava leaves in water, cool, and use as a mouth rinse to support gum health.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Guava leaves are used in Ayurveda to support digestive health and manage loose stools.',
+            'Used to support healthy blood sugar levels as part of the diet.',
+            'Leaf decoction used for oral health and to soothe minor gum irritation.',
+            'Fruit is valued as a Vitamin C-rich food supporting general immunity.'
+          ],
+          properties: { Rasa: 'Kashaya (astringent), Madhura (sweet)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Sheeta (cool)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 0, pitta: -10, kapha: -10 },
+          prep: [
+            { name: 'Guava Leaf Decoction', desc: 'Boil fresh guava leaves in water, strain, and drink to ease digestive upset and support gut health.' },
+            { name: 'Guava Leaf Gargle', desc: 'Boil guava leaves in water, cool, and use as a gargle to support oral and gum health.' }
+          ]
+        }
+      },
+    
+         
+      
+      {
+        id: 'karisalankanni',
+        name: 'Karisalankanni (False Daisy)', tamil: 'கரிசாலைக்கண்ணி', sanskrit: 'केशराज',
+        botanical: 'Eclipta prostrata', family: 'Asteraceae', emoji: '🌼',
+        gradient: 'linear-gradient(135deg, #2a3a2a, #5a6b5a)',
+        tradition: 'both',
+        ailments: ['hair', 'liver', 'skin', 'immunity'],
+        shortUse: 'Traditional hair-darkening herb also used for liver support.',
+        parts: ['Whole plant', 'Leaves', 'Juice'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/A%20field%20of%20Eclipta%20alba.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Eclipta%20prostrata%20seeds.JPG'
+        ],
+        siddha: {
+          uses: [
+            'Karisalankanni juice mixed with coconut oil for hair growth and preventing premature greying.',
+            'Used in Siddha formulations to support liver health and detoxification.',
+            'Leaf paste applied to minor skin infections and insect bites.',
+            'A key ingredient in traditional hair oils across South India.'
+          ],
+          prep: [
+            { name: 'Karisalankanni Hair Oil', desc: 'Simmer fresh karisalankanni leaves in coconut oil until the oil darkens, cool, strain, and massage into the scalp regularly.' },
+            { name: 'Karisalankanni Leaf Juice', desc: 'Extract juice from fresh leaves, mix with a little water, and take a small amount to support liver health.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Kesharaja ("king of hair") is one of Ayurveda\'s primary herbs for hair health.',
+            'Used to support liver function and as a component of the classical formulation Bhringrajasava.',
+            'Applied topically for wound healing and skin conditions.',
+            'Considered cooling and supportive for Pitta-related conditions.'
+          ],
+          properties: { Rasa: 'Katu (pungent), Tikta (bitter)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Ushna (hot)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 0, pitta: -20, kapha: -10 },
+          prep: [
+            { name: 'Bhringraj Hair Oil', desc: 'Infuse coconut or sesame oil with eclipta leaves over low heat, cool, strain, and massage into the scalp to support hair health.' },
+            { name: 'Bhringraj Leaf Juice', desc: 'Extract fresh leaf juice and take a small diluted amount to support liver function.' }
+          ]
+        }
+      },
+      {
+        id: 'nannari',
+        name: 'Nannari (Indian Sarsaparilla)', tamil: 'நன்னாரி', sanskrit: 'सारिवा',
+        botanical: 'Hemidesmus indicus', family: 'Apocynaceae', emoji: '🌱',
+        gradient: 'linear-gradient(135deg, #7a5a3a, #b6926a)',
+        tradition: 'both',
+        ailments: ['cooling', 'skin', 'digestion', 'urinary-health'],
+        shortUse: 'Fragrant cooling root, famous as the base for nannari sharbat.',
+        parts: ['Root'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Nannaari%20(Malayalam-%20%E0%B4%A8%E0%B4%A8%E0%B5%8D%E0%B4%A8%E0%B4%BE%E0%B4%B1%E0%B4%BF)%20(5046276259).jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Indian%20sarsaparilla%20(Hemidesmus%20indicus%20)%2007452.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Nannari root used to make the traditional cooling summer drink nannari sharbat.',
+            'Used to cool the body and soothe burning sensations, especially in summer.',
+            'Root decoction used to support healthy skin and reduce skin irritation.',
+            'Traditionally used to support digestion and urinary comfort.'
+          ],
+          prep: [
+            { name: 'Nannari Sharbat', desc: 'Soak nannari root syrup or dried root in water, sweeten lightly, and serve chilled as a cooling summer drink.' },
+            { name: 'Nannari Root Decoction', desc: 'Boil dried nannari root in water, strain, and drink to soothe internal heat and support skin health.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Sariva is a classical cooling herb used to balance Pitta and purify the blood.',
+            'Used in formulations for skin conditions and to soothe burning sensations.',
+            'Considered supportive for urinary tract comfort.',
+            'Used as a substitute for sarsaparilla in traditional cooling tonics.'
+          ],
+          properties: { Rasa: 'Tikta (bitter), Madhura (sweet)', Guna: 'Guru (heavy), Snigdha (oily)', Virya: 'Sheeta (cool)', Vipaka: 'Madhura (sweet)' },
+          dosha: { vata: 0, pitta: -30, kapha: 10 },
+          prep: [
+            { name: 'Sariva Sharbat', desc: 'Prepare a cooling syrup from nannari root, dilute with water, and drink chilled to soothe internal heat.' },
+            { name: 'Sariva Decoction', desc: 'Boil dried sariva root in water, strain, and take to support skin health and cool the body.' }
+          ]
+        }
+      },
+      {
+        id: 'guava',
+        name: 'Guava', tamil: 'கொய்யா', sanskrit: 'अमरूद',
+        botanical: 'Psidium guajava', family: 'Myrtaceae', emoji: '🍈',
+        gradient: 'linear-gradient(135deg, #4a7a3a, #8fbf6a)',
+        tradition: 'both',
+        ailments: ['digestion', 'diabetes-support', 'oral-health', 'immunity'],
+        shortUse: 'Leaves and fruit used for digestion, blood sugar support, and oral health.',
+        parts: ['Fruit', 'Leaves'],
+        images: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Guava%20tree.JPG',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Psidium%20guajava%20fruit.jpg'
+        ],
+        siddha: {
+          uses: [
+            'Koyya (guava) leaves chewed or boiled into tea to relieve diarrhea and stomach upset.',
+            'Leaf decoction used as a mouth rinse for gum health and toothache relief.',
+            'Ripe fruit taken to support digestion and general immunity.',
+            'Used traditionally to support healthy blood sugar levels.'
+          ],
+          prep: [
+            { name: 'Koyya Ilai Tea', desc: 'Boil fresh guava leaves in water, strain, and drink warm to ease diarrhea and support digestion.' },
+            { name: 'Guava Leaf Mouth Rinse', desc: 'Boil guava leaves in water, cool, and use as a mouth rinse to support gum health.' }
+          ]
+        },
+        ayurveda: {
+          uses: [
+            'Guava leaves are used in Ayurveda to support digestive health and manage loose stools.',
+            'Used to support healthy blood sugar levels as part of the diet.',
+            'Leaf decoction used for oral health and to soothe minor gum irritation.',
+            'Fruit is valued as a Vitamin C-rich food supporting general immunity.'
+          ],
+          properties: { Rasa: 'Kashaya (astringent), Madhura (sweet)', Guna: 'Laghu (light), Ruksha (dry)', Virya: 'Sheeta (cool)', Vipaka: 'Katu (pungent)' },
+          dosha: { vata: 0, pitta: -10, kapha: -10 },
+          prep: [
+            { name: 'Guava Leaf Decoction', desc: 'Boil fresh guava leaves in water, strain, and drink to ease digestive upset and support gut health.' },
+            { name: 'Guava Leaf Gargle', desc: 'Boil guava leaves in water, cool, and use as a gargle to support oral and gum health.' }
+          ]
+        }
+      },
+    ];
+
+    function allPlants(){
+      return [...userPlants, ...PLANTS];
+    }
+
+    /* ==========================
+       IMAGE HELPERS
+       ========================== */
+    function cleanImageList(arr){
+      if (!Array.isArray(arr)) return [];
+      return arr
+        .map(s => (typeof s === 'string' ? s.trim() : ''))
+        .filter(s => s && /^https?:\/\//i.test(s));
+    }
+
+    function getMainImage(p){
+      const list = cleanImageList(p.images);
+      return list[0] || null;
+    }
+
+    function plantThumbHTML(p){
+      const img = getMainImage(p);
+      if (img) {
+        return `<div class="plant-thumb" style="background:${p.gradient || 'linear-gradient(135deg,#7ea862,#4a7c2e)'}">
+          <img src="${img}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;font-size:80px&quot;>${p.emoji || '🌿'}</span>')" />
+        </div>`;
+      }
+      return `<div class="plant-thumb" style="background:${p.gradient || 'linear-gradient(135deg,#7ea862,#4a7c2e)'}"><span style="font-size:80px">${p.emoji || '🌿'}</span></div>`;
+    }
+
+    function profileGalleryHTML(p){
+      const list = cleanImageList(p.images);
+      if (list.length) {
+        const main = list[0];
+        const thumbs = list.slice(1, 3);
+        while (thumbs.length < 2) thumbs.push(main);
+        return `
+          <div class="image-gallery">
+            <div class="gallery-main">
+              <img src="${main}" alt="${escapeHTML(p.name)}" onclick="window.__openLightbox('${main}')" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;font-size:140px&quot;>${p.emoji || '🌿'}</span>')" />
+            </div>
+            <div class="gallery-thumb">
+              <img src="${thumbs[0]}" alt="${escapeHTML(p.name)}" onclick="window.__openLightbox('${thumbs[0]}')" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;font-size:50px&quot;>${p.emoji || '🌿'}</span>')" />
+            </div>
+            <div class="gallery-thumb">
+              <img src="${thumbs[1]}" alt="${escapeHTML(p.name)}" onclick="window.__openLightbox('${thumbs[1]}')" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;font-size:50px&quot;>${p.emoji || '🌿'}</span>')" />
+            </div>
+          </div>
+        `;
+      }
+      return `<div class="profile-img" style="background:${p.gradient || 'linear-gradient(135deg,#7ea862,#d4a017)'}"><span>${p.emoji || '🌿'}</span></div>`;
+    }
+
+    window.__openLightbox = function(url){
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightboxImg').src = url;
+      lb.classList.add('open');
+    };
+    window.closeLightbox = function(){
+      document.getElementById('lightbox').classList.remove('open');
+    };
+
+    /* ==========================
+       TRADITION DETAIL RENDERERS
+       ========================== */
+    function escapeHTML(str){
+      if (str === undefined || str === null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderUses(arr){
+      if (!Array.isArray(arr) || !arr.length) return '';
+      return `<ul class="uses-list">${arr.map(u => `<li>${escapeHTML(u)}</li>`).join('')}</ul>`;
+    }
+
+    function renderProperties(props){
+      if (!props || typeof props !== 'object') return '';
+      const keys = ['Rasa', 'Guna', 'Virya', 'Vipaka'];
+      const cells = keys
+        .filter(k => props[k])
+        .map(k => `
+          <div class="prop-cell">
+            <div class="pk">${k}</div>
+            <div class="pv">${escapeHTML(props[k])}</div>
+          </div>
+        `).join('');
+      if (!cells) return '';
+      return `<div class="prop-grid">${cells}</div>`;
+    }
+
+    function renderDosha(dosha){
+      if (!dosha || typeof dosha !== 'object') return '';
+      const names = ['vata', 'pitta', 'kapha'];
+      const rows = names.map(n => {
+        const v = Number(dosha[n] || 0);
+        const widthPct = Math.min(Math.abs(v), 100);
+        const cls = v === 0 ? 'zero' : (v < 0 ? 'neg' : 'pos');
+        const sign = v > 0 ? '+' : '';
+        return `
+          <div class="dosha-row">
+            <span class="dh-name">${n}</span>
+            <div class="dh-bar"><div class="dh-fill ${cls}" style="width:${widthPct}%"></div></div>
+            <span class="dh-val">${sign}${v}</span>
+          </div>
+        `;
+      }).join('');
+      return `
+        <div class="dosha-block">
+          <div style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:6px">Dosha Effect</div>
+          ${rows}
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">
+            <span style="color:var(--green-deep);font-weight:700">−</span> pacifies &nbsp;·&nbsp;
+            <span style="color:var(--saffron);font-weight:700">+</span> may aggravate
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPrep(arr){
+      if (!Array.isArray(arr) || !arr.length) return '';
+      return `
+        <div class="prop-grid" style="margin-top:8px">
+          <div style="grid-column:1 / -1; font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:4px">
+            Preparations
+          </div>
+        </div>
+        <div class="prep-grid">
+          ${arr.map(p => `
+            <div class="prep-card">
+              <h4>${escapeHTML(p.name || 'Preparation')}</h4>
+              <p>${escapeHTML(p.desc || '')}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderTraditionBlock(p, kind){
+      const data = p[kind];
+      if (!data) return '';
+      const klass = kind === 'siddha' ? 'siddha' : 'ayur';
+      const label = kind === 'siddha' ? 'சித்த மருத்துவம் · Siddha' : 'आयुर्वेद · Ayurveda';
+      const intro = kind === 'siddha'
+        ? 'Traditional Siddha uses, as documented in Tamil Siddha practice.'
+        : 'Classical Ayurvedic framework with properties and dosha effects.';
+      return `
+        <div class="tradition-section ${klass}">
+          <h3>${label}<span class="badge">${kind}</span></h3>
+          <p style="color:var(--ink-soft);font-size:14px;margin-bottom:10px">${intro}</p>
+          ${renderUses(data.uses)}
+          ${kind === 'ayurveda' ? renderProperties(data.properties) : ''}
+          ${kind === 'ayurveda' ? renderDosha(data.dosha) : ''}
+          ${renderPrep(data.prep)}
+        </div>
+      `;
+    }
+
+    /* ==========================
+       FIRESTORE LISTENER
+       ========================== */
+    function startPlantsListener(){
+      if (plantsUnsub) plantsUnsub();
+      plantsUnsub = onSnapshot(collection(db, 'plants'), (snap) => {
+        userPlants = [];
+        snap.forEach(docSnap => {
+          const data = docSnap.data();
+          data.id = 'user_' + docSnap.id;
+          data.docId = docSnap.id;
+          if (typeof data.parts === 'string') {
+            data.parts = data.parts.split(',').map(s => s.trim()).filter(Boolean);
+          }
+          if (typeof data.images === 'string') {
+            data.images = data.images.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          }
+          if (!Array.isArray(data.images)) data.images = [];
+          data.images = cleanImageList(data.images);
+          if (!data.gradient) data.gradient = 'linear-gradient(135deg, #7ea862, #4a7c2e)';
+          if (!data.emoji) data.emoji = '🌿';
+          data.tradition = normalizeTradition(data.tradition);
+          data.isUserAdded = true;
+          userPlants.push(data);
+        });
+        if (currentView === 'home') renderHome();
+        if (currentView === 'catalog') renderCatalog();
+        if (currentView === 'profile' && currentProfileId) {
+          const p = allPlants().find(x => x.id === currentProfileId);
+          if (p && p.isUserAdded) {
+            document.getElementById('profileContent').innerHTML = renderProfile(p);
+          }
+        }
+      }, (err) => {
+        console.warn('Firestore listener error:', err);
+      });
+    }
+
+    /* ==========================
+       AUTH UI
+       ========================== */
+    function renderAuthUI(){
+      const slot = document.getElementById('navUserSlot');
+      const uploadBtn = document.getElementById('uploadPlantBtn');
+      const bannerTitle = document.getElementById('bannerTitle');
+      const bannerSub = document.getElementById('bannerSub');
+      const bannerAction = document.getElementById('bannerAction');
+
+      if (currentUser) {
+        const email = currentUser.email || 'User';
+        const initial = (email[0] || 'U').toUpperCase();
+        slot.innerHTML = `
+          <div class="user-badge">
+            <span class="avatar">${initial}</span>
+            <span style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${email.split('@')[0]}</span>
+            <button onclick="safeHandleLogout()" title="Sign out">Sign out</button>
+          </div>
+        `;
+        uploadBtn.classList.add('visible');
+        bannerTitle.textContent = 'Welcome back, ' + email.split('@')[0];
+        bannerSub.textContent = 'You are signed in. Use "Upload Plant" above to add new entries.';
+        bannerAction.innerHTML = `<span class="logged-in">✓ Signed in · ready to contribute</span>`;
+      } else {
+        slot.innerHTML = '';
+        uploadBtn.classList.remove('visible');
+        bannerTitle.textContent = 'Sign in to Dhanvantri';
+        bannerSub.textContent = 'Sign in to contribute plant data and access contributor features.';
+        bannerAction.innerHTML = `<button onclick="safeOpenLoginModal()">🔐 Login</button>`;
+      }
+      if (currentView === 'profile' && currentProfileId) {
+        const p = allPlants().find(x => x.id === currentProfileId);
+        if (p) document.getElementById('profileContent').innerHTML = renderProfile(p);
+      }
+    }
+
+    window.openLoginModal = function(){
+      document.getElementById('loginModal').classList.add('open');
+      const errBox = document.getElementById('loginError');
+      errBox.classList.remove('visible');
+      errBox.textContent = '';
+      setTimeout(() => document.getElementById('loginEmail').focus(), 100);
+    };
+
+    window.closeLoginModal = function(){
+      document.getElementById('loginModal').classList.remove('open');
+      document.getElementById('loginForm').reset();
+    };
+
+    document.getElementById('loginModal').addEventListener('click', e => {
+      if (e.target.id === 'loginModal') closeLoginModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeLoginModal();
+        closeUploadPlantModal();
+        closeEditPlantModal();
+        closeLightbox();
+      }
+    });
+
+    window.handleLogin = async function(e){
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmit');
+      const errBox = document.getElementById('loginError');
+      errBox.classList.remove('visible');
+      if (!email || !password) return;
+      btn.classList.add('loading');
+      btn.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        closeLoginModal();
+        showToast('✓ Signed in successfully', 'success');
+      } catch (err) {
+        let msg = err.message || 'Sign-in failed';
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+          msg = '❌ Invalid email or password. Please try again.';
+        } else if (err.code === 'auth/too-many-requests') {
+          msg = '⚠️ Too many failed attempts. Please try again later.';
+        } else if (err.code === 'auth/network-request-failed') {
+          msg = '⚠️ Network error. Please check your internet connection.';
+        }
+        errBox.textContent = msg;
+        errBox.classList.add('visible');
+      } finally {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+      }
+    };
+
+    window.handleLogout = async function(){
+      try {
+        await signOut(auth);
+        showToast('👋 Signed out', 'success');
+      } catch (err) {
+        showToast('Sign-out failed: ' + err.message, 'error');
+      }
+    };
+
+    /* ==========================
+       UPLOAD PLANT MODAL
+       ========================== */
+    function parseImageUrls(text){
+      const urls = text
+        .split(/\r?\n|,/)
+        .map(s => s.trim())
+        .filter(Boolean)
+        .filter(u => /^https?:\/\//i.test(u));
+      return urls.slice(0, 3);
+    }
+
+    function refreshImagePreviews(){
+      const ta = document.getElementById('np-images');
+      const host = document.getElementById('np-image-previews');
+      if (!ta || !host) return;
+      const urls = parseImageUrls(ta.value);
+      host.innerHTML = '';
+      urls.forEach(url => {
+        const wrap = document.createElement('div');
+        wrap.className = 'url-preview';
+        wrap.innerHTML = `<img src="${url}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'bad',textContent:'✕'}))" />`;
+        host.appendChild(wrap);
+      });
+      if (urls.length === 0) {
+        host.innerHTML = `<div class="url-preview"><span>No images yet</span></div>`;
+      }
+    }
+
+    function refreshEditImagePreviews(){
+      const ta = document.getElementById('ep-images');
+      const host = document.getElementById('ep-image-previews');
+      if (!ta || !host) return;
+      const urls = parseImageUrls(ta.value);
+      host.innerHTML = '';
+      urls.forEach(url => {
+        const wrap = document.createElement('div');
+        wrap.className = 'url-preview';
+        wrap.innerHTML = `<img src="${url}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'bad',textContent:'✕'}))" />`;
+        host.appendChild(wrap);
+      });
+      if (urls.length === 0) {
+        host.innerHTML = `<div class="url-preview"><span>No images yet</span></div>`;
+      }
+    }
+
+    window.openUploadPlantModal = function(){
+      if (!currentUser) {
+        showToast('Please sign in to upload plants.', 'error');
+        openLoginModal();
+        return;
+      }
+      document.getElementById('uploadPlantModal').classList.add('open');
+      const errBox = document.getElementById('uploadPlantError');
+      errBox.classList.remove('visible');
+      errBox.textContent = '';
+      document.getElementById('np-tradition').value = 'both';
+      setTimeout(() => document.getElementById('np-name').focus(), 100);
+      refreshImagePreviews();
+    };
+
+    window.closeUploadPlantModal = function(){
+      document.getElementById('uploadPlantModal').classList.remove('open');
+      document.getElementById('uploadPlantForm').reset();
+      refreshImagePreviews();
+    };
+
+    document.getElementById('uploadPlantModal').addEventListener('click', e => {
+      if (e.target.id === 'uploadPlantModal') closeUploadPlantModal();
+    });
+
+    /* ==========================
+       EDIT PLANT MODAL
+       ========================== */
+    window.openEditPlantModal = function(id){
+      if (!currentUser) {
+        showToast('Please sign in to edit plants.', 'error');
+        openLoginModal();
+        return;
+      }
+      const p = allPlants().find(x => x.id === id);
+      if (!p || !p.isUserAdded) {
+        showToast('This plant cannot be edited.', 'error');
+        return;
+      }
+
+      document.getElementById('ep-docid').value = p.docId || '';
+      document.getElementById('ep-name').value = p.name || '';
+      document.getElementById('ep-tradition').value = normalizeTradition(p.tradition);
+      document.getElementById('ep-tamil').value = p.tamil || '';
+      document.getElementById('ep-sanskrit').value = p.sanskrit || '';
+      document.getElementById('ep-botanical').value = p.botanical || '';
+      document.getElementById('ep-family').value = p.family || '';
+      document.getElementById('ep-parts').value = Array.isArray(p.parts) ? p.parts.join(', ') : (p.parts || '');
+      document.getElementById('ep-images').value = cleanImageList(p.images).join('\n');
+
+      const errBox = document.getElementById('editPlantError');
+      errBox.classList.remove('visible');
+      errBox.textContent = '';
+
+      document.getElementById('editPlantModal').classList.add('open');
+      refreshEditImagePreviews();
+      setTimeout(() => document.getElementById('ep-name').focus(), 100);
+    };
+
+    window.closeEditPlantModal = function(){
+      document.getElementById('editPlantModal').classList.remove('open');
+      document.getElementById('editPlantForm').reset();
+      refreshEditImagePreviews();
+    };
+
+    document.getElementById('editPlantModal').addEventListener('click', e => {
+      if (e.target.id === 'editPlantModal') closeEditPlantModal();
+    });
+
+    document.addEventListener('input', e => {
+      if (e.target && e.target.id === 'np-images') refreshImagePreviews();
+      if (e.target && e.target.id === 'ep-images') refreshEditImagePreviews();
+    });
+window.submitNewPlant = async function(e){
+  e.preventDefault();
+  const btn = document.getElementById('uploadPlantSubmit');
+  const errBox = document.getElementById('uploadPlantError');
+  errBox.classList.remove('visible');
+
+  console.log('🔵 submitNewPlant called');
+  console.log('🔵 currentUser:', currentUser);
+
+  if (!currentUser) {
+    showToast('Please sign in to upload plants.', 'error');
+    return;
+  }
+
+  const name = document.getElementById('np-name').value.trim();
+  if (!name) {
+    errBox.textContent = 'Plant name is required.';
+    errBox.classList.add('visible');
+    return;
+  }
+
+  const tradition = normalizeTradition(document.getElementById('np-tradition').value);
+  const tamil = document.getElementById('np-tamil').value.trim();
+  const sanskrit = document.getElementById('np-sanskrit').value.trim();
+  const botanical = document.getElementById('np-botanical').value.trim();
+  const family = document.getElementById('np-family').value.trim();
+  const partsRaw = document.getElementById('np-parts').value.trim();
+  const imagesRaw = document.getElementById('np-images').value.trim();
+  const imagesList = parseImageUrls(imagesRaw);
+
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  try {
+    const plantDoc = {
+      name,
+      tradition,
+      tamil: tamil || '',
+      sanskrit: sanskrit || '',
+      botanical: botanical || '',
+      family: family || '',
+      parts: partsRaw || '',
+      images: imagesList,
+      emoji: '🌿',
+      gradient: 'linear-gradient(135deg, #7ea862, #4a7c2e)',
+      addedBy: currentUser.uid,
+      addedByEmail: currentUser.email || 'unknown',
+      createdAt: serverTimestamp()
+    };
+
+    console.log('🟢 Attempting addDoc with:', plantDoc);
+    const docRef = await addDoc(collection(db, 'plants'), plantDoc);
+    console.log('✅ SUCCESS! Document written with ID:', docRef.id);
+
+    closeUploadPlantModal();
+    showToast('✓ "' + name + '" added to the catalog!', 'success');
+  } catch (err) {
+    console.error('❌ Upload plant error:', err);
+    console.error('❌ Error code:', err.code);
+    console.error('❌ Error message:', err.message);
+    let msg = err.message || 'Failed to save plant';
+    if (err.code === 'permission-denied') {
+      msg = '⚠️ Permission denied. Fix Firestore security rules in Firebase Console.';
+    }
+    errBox.textContent = msg;
+    errBox.classList.add('visible');
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+};
+
+
+    window.submitEditPlant = async function(e){
+      e.preventDefault();
+      const btn = document.getElementById('editPlantSubmit');
+      const errBox = document.getElementById('editPlantError');
+      errBox.classList.remove('visible');
+
+      if (!currentUser) {
+        showToast('Please sign in to edit plants.', 'error');
+        return;
+      }
+
+      const docId = document.getElementById('ep-docid').value;
+      if (!docId) {
+        errBox.textContent = 'Plant reference lost. Please re-open the edit window.';
+        errBox.classList.add('visible');
+        return;
+      }
+
+      const name = document.getElementById('ep-name').value.trim();
+      if (!name) {
+        errBox.textContent = 'Plant name is required.';
+        errBox.classList.add('visible');
+        return;
+      }
+
+      const tradition = normalizeTradition(document.getElementById('ep-tradition').value);
+
+      const tamil = document.getElementById('ep-tamil').value.trim();
+      const sanskrit = document.getElementById('ep-sanskrit').value.trim();
+      const botanical = document.getElementById('ep-botanical').value.trim();
+      const family = document.getElementById('ep-family').value.trim();
+      const partsRaw = document.getElementById('ep-parts').value.trim();
+      const imagesRaw = document.getElementById('ep-images').value.trim();
+      const imagesList = parseImageUrls(imagesRaw);
+
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      try {
+        const plantRef = doc(db, 'plants', docId);
+        const updates = {
+          name,
+          tradition,
+          tamil: tamil || '',
+          sanskrit: sanskrit || '',
+          botanical: botanical || '',
+          family: family || '',
+          parts: partsRaw || '',
+          images: imagesList,
+          updatedAt: serverTimestamp(),
+          updatedBy: currentUser.uid,
+          updatedByEmail: currentUser.email || 'unknown'
+        };
+
+        await updateDoc(plantRef, updates);
+
+        closeEditPlantModal();
+        showToast('✓ "' + name + '" updated successfully!', 'success');
+      } catch (err) {
+        console.error('Edit plant error:', err);
+        let msg = err.message || 'Failed to update plant';
+        if (err.code === 'permission-denied') {
+          msg = '⚠️ Permission denied. You may not have rights to edit this plant.';
+        }
+        errBox.textContent = msg;
+        errBox.classList.add('visible');
+      } finally {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+      }
+    };
+
+    /* ==========================
+       VIEW MANAGEMENT
+       ========================== */
+    let currentView = 'home';
+    let currentFilter = 'all';
+    let currentAilment = 'all';
+    let currentSearch = '';
+    let currentSort = 'alpha';
+
+    window.showView = function(view){
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) {
+        target.classList.add('active');
+        currentView = view;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      const navEl = document.querySelector(`.nav-link[data-view="${view}"]`);
+      if (navEl) navEl.classList.add('active');
+      if (view !== 'profile') currentProfileId = null;
+      if (view === 'catalog') renderCatalog();
+      if (view === 'home') renderHome();
+    };
+
+    window.goBack = function(){
+      currentProfileId = null;
+      if (currentView === 'profile') showView('catalog');
+      else showView('home');
+    };
+
+    /* ==========================
+       RENDER
+       ========================== */
+    function plantCard(p){
+      const tradClass = p.tradition === 'siddha' ? 'siddha' : p.tradition === 'ayurveda' ? 'ayur' : 'both';
+      const tradLabel = p.tradition === 'siddha' ? 'Siddha' : p.tradition === 'ayurveda' ? 'Ayurveda' : 'Both';
+      const userBadge = p.isUserAdded ? `<span class="pill user-added" title="Added by ${p.addedByEmail || 'a contributor'}">✨ User-added</span>` : '';
+      return `
+        <div class="plant-card" onclick="openPlant('${p.id}')">
+          ${plantThumbHTML(p)}
+          <div class="plant-body">
+            <div class="plant-name">${escapeHTML(p.name)}</div>
+            <div class="plant-bot">${escapeHTML(p.botanical || '')}</div>
+            <div class="plant-use">${escapeHTML(p.shortUse || 'A revered medicinal plant.')}</div>
+            <div class="pill-row">
+              <span class="pill ${tradClass}">${tradLabel}</span>
+              ${userBadge}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHome(){
+      const list = allPlants();
+      const featured = list.slice(0, 6);
+      document.getElementById('featuredGrid').innerHTML = featured.map(plantCard).join('');
+      const siddha = list.filter(p => p.tradition === 'siddha' || p.tradition === 'both').slice(0, 4);
+      const ayur = list.filter(p => p.tradition === 'ayurveda' || p.tradition === 'both').slice(0, 4);
+      document.getElementById('traditionGrid').innerHTML = [...siddha, ...ayur].map(plantCard).join('');
+    }
+
+    function renderCatalog(){
+      const list = allPlants();
+      const ailmentSelect = document.getElementById('filterAilment');
+      if (ailmentSelect.options.length <= 1) {
+        const ailments = new Set();
+        list.forEach(p => (p.ailments || []).forEach(a => ailments.add(a)));
+        [...ailments].sort().forEach(a => {
+          const opt = document.createElement('option');
+          opt.value = a;
+          opt.textContent = a.charAt(0).toUpperCase() + a.slice(1);
+          ailmentSelect.appendChild(opt);
+        });
+      }
+      let filtered = list.slice();
+      if (currentFilter === 'siddha') filtered = filtered.filter(p => p.tradition === 'siddha' || p.tradition === 'both');
+      else if (currentFilter === 'ayurveda') filtered = filtered.filter(p => p.tradition === 'ayurveda' || p.tradition === 'both');
+      else if (currentFilter === 'both') filtered = filtered.filter(p => p.tradition === 'both');
+      if (currentAilment !== 'all') filtered = filtered.filter(p => (p.ailments || []).includes(currentAilment));
+      if (currentSearch.trim()) {
+        const q = currentSearch.toLowerCase().trim();
+        filtered = filtered.filter(p =>
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.tamil || '').includes(q) ||
+          (p.sanskrit || '').includes(q) ||
+          (p.botanical || '').toLowerCase().includes(q) ||
+          ((p.parts || []).join(' ').toLowerCase().includes(q))
+        );
+      }
+      if (currentSort === 'alpha') filtered.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+      else if (currentSort === 'alpha-desc') filtered.sort((a, b) => (b.name || '').localeCompare(a.name || ''));
+      document.getElementById('resultsMeta').textContent = `${filtered.length} plant${filtered.length === 1 ? '' : 's'}`;
+      if (filtered.length === 0) {
+        document.getElementById('catalogGrid').innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1">
+            <div class="empty-state-icon">🌱</div>
+            <h3>No plants match your search</h3>
+            <p>Try a different keyword, clear the filters, or browse the full catalog.</p>
+          </div>`;
+        return;
+      }
+      document.getElementById('catalogGrid').innerHTML = filtered.map(plantCard).join('');
+    }
+
+    window.openPlant = function(id){
+      const p = allPlants().find(x => x.id === id);
+      if (!p) return;
+      currentProfileId = id;
+      document.getElementById('profileContent').innerHTML = renderProfile(p);
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-profile').classList.add('active');
+      currentView = 'profile';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    };
+
+    function renderProfile(p){
+      const tradClass = p.tradition === 'siddha' ? 'siddha' : p.tradition === 'ayurveda' ? 'ayur' : 'both';
+      const tradLabel = p.tradition === 'siddha' ? 'Siddha' : p.tradition === 'ayurveda' ? 'Ayurveda' : 'Both Traditions';
+      const parts = Array.isArray(p.parts) ? p.parts.join(', ') : (p.parts || '');
+      const isUserAdded = !!p.isUserAdded;
+      const canEdit = isUserAdded && !!currentUser;
+      const ailments = Array.isArray(p.ailments) ? p.ailments : [];
+      const ailmentHTML = ailments.length
+        ? `<div class="ailment-list">${ailments.map(a => `<span class="ailment-pill">${escapeHTML(a)}</span>`).join('')}</div>`
+        : '';
+
+      const showSiddha = !!p.siddha && (p.tradition === 'siddha' || p.tradition === 'both');
+      const showAyur   = !!p.ayurveda && (p.tradition === 'ayurveda' || p.tradition === 'both');
+
+      return `
+        <div class="profile-hero">
+          ${profileGalleryHTML(p)}
+          <div class="profile-info">
+            ${canEdit ? `<button class="edit-plant-btn" onclick="safeOpenEditPlantModal('${p.id}')" title="Edit or rename this plant">✏️ Edit / Rename Plant</button>` : ''}
+            <h1>${escapeHTML(p.name)}</h1>
+            <div class="profile-bot">${escapeHTML(p.botanical || '')}</div>
+            <div class="profile-pills">
+              <span class="pill ${tradClass}">${tradLabel}</span>
+              ${p.family ? `<span class="pill both">${escapeHTML(p.family)}</span>` : ''}
+              ${isUserAdded ? `<span class="pill user-added">✨ User-added</span>` : ''}
+            </div>
+            ${ailmentHTML ? `
+              <div style="margin-bottom:14px">
+                <div style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0.6px;text-transform:uppercase">Ailments</div>
+                ${ailmentHTML}
+              </div>
+            ` : ''}
+            <div class="name-list">
+              ${p.tamil ? `<div><span class="label">Tamil</span><span class="val">${escapeHTML(p.tamil)}</span></div>` : ''}
+              ${p.sanskrit ? `<div><span class="label">Sanskrit</span><span class="val sanskrit-text">${escapeHTML(p.sanskrit)}</span></div>` : ''}
+              ${p.botanical ? `<div><span class="label">Botanical</span><span class="val">${escapeHTML(p.botanical)}</span></div>` : ''}
+              ${p.family ? `<div><span class="label">Family</span><span class="val">${escapeHTML(p.family)}</span></div>` : ''}
+              ${parts ? `<div><span class="label">Parts Used</span><span class="val">${escapeHTML(parts)}</span></div>` : ''}
+            </div>
+            ${p.addedByEmail ? `<div class="tiny" style="color:var(--muted);font-size:12px;margin-top:-8px">Added by <strong>${escapeHTML(p.addedByEmail)}</strong></div>` : ''}
+            ${p.updatedByEmail ? `<div class="tiny" style="color:var(--muted);font-size:12px;margin-top:2px">Last edited by <strong>${escapeHTML(p.updatedByEmail)}</strong></div>` : ''}
+          </div>
+        </div>
+
+        ${showSiddha ? renderTraditionBlock(p, 'siddha') : ''}
+        ${showAyur   ? renderTraditionBlock(p, 'ayurveda') : ''}
+
+        ${isUserAdded && !showSiddha && !showAyur ? `
+          <div class="pending-note">
+            <strong>📝 Basic profile</strong><br>
+            Detailed Siddha/Ayurveda uses for this plant have not yet been added. Contributors can extend this entry with traditional uses, preparations, and dosha information.
+          </div>` : ''}
+        <div class="info-card" style="margin-top:18px">
+          <div style="font-weight:700;color:var(--earth);font-size:18px;margin-bottom:8px">⚠️ Important Disclaimer</div>
+          <p style="color:var(--ink-soft);line-height:1.7;font-size:14px">This information is for <strong>educational purposes only</strong> and reflects traditional Siddha and Ayurvedic knowledge. It is <strong>not a substitute for professional medical advice, diagnosis, or treatment</strong>. Always consult a qualified healthcare provider, especially if you are pregnant, nursing, taking medication, or have a medical condition. Some plants may interact with medications or cause allergic reactions.</p>
+        </div>
+      `;
+    }
+
+    /* ==========================
+       SEARCH
+       ========================== */
+    window.doHomeSearch = function(){
+      const q = document.getElementById('homeSearch').value;
+      currentSearch = q;
+      showView('catalog');
+      setTimeout(() => {
+        document.getElementById('catalogSearch').value = q;
+        renderCatalog();
+      }, 50);
+    };
+
+    window.quickSearch = function(term){
+      currentSearch = term;
+      currentAilment = term.toLowerCase();
+      showView('catalog');
+      setTimeout(() => {
+        document.getElementById('catalogSearch').value = term;
+        document.getElementById('filterAilment').value = term.toLowerCase();
+        renderCatalog();
+      }, 50);
+    };
+
+    document.getElementById('homeSearch').addEventListener('keydown', e => { if (e.key === 'Enter') doHomeSearch(); });
+    document.getElementById('catalogSearch').addEventListener('input', e => { currentSearch = e.target.value; renderCatalog(); });
+    document.getElementById('filterTradition').addEventListener('change', e => { currentFilter = e.target.value; renderCatalog(); });
+    document.getElementById('filterAilment').addEventListener('change', e => { currentAilment = e.target.value; renderCatalog(); });
+    document.getElementById('sortBy').addEventListener('change', e => { currentSort = e.target.value; renderCatalog(); });
+
+    /* ==========================
+       THEME
+       ========================== */
+    const themeBtn = document.getElementById('themeToggle');
+    function setTheme(theme){
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('dhanvantri-theme', theme);
+      themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    const saved = localStorage.getItem('dhanvantri-theme');
+    if (saved) setTheme(saved);
+    else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+
+    /* ==========================
+       TOAST
+       ========================== */
+    window.showToast = function(msg, type = 'success'){
+      const host = document.getElementById('toastHost');
+      const t = document.createElement('div');
+      t.className = 'toast' + (type === 'error' ? ' error' : '');
+      t.textContent = msg;
+      host.appendChild(t);
+      setTimeout(() => t.remove(), 3200);
+    };
+
+    /* ==========================
+       INIT
+       ========================== */
+    document.getElementById('year').textContent = new Date().getFullYear();
+    startPlantsListener();
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      renderAuthUI();
+    });
+    renderHome();
+
+    // Tell the wrapper script that all onclick handlers can now run
+    // safely. Any calls queued before this point will be flushed.
+    window.dispatchEvent(new Event('app-ready'));
+  </script>
+</body>
+</html>
